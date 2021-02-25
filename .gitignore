@@ -127,3 +127,11 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+
+
+# Config file
+config.py
+
+# Calc file locks
+.~lock*
