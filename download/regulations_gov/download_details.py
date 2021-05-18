@@ -1,0 +1,114 @@
+import os
+import argparse
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import pandas as pd
+from tqdm import tqdm
+from msgpack import dumps
+from requests import ConnectionError
+
+from regcomments.download.regulations_gov.api import API_request_handler
+import regcomments.data.docket_archives as archives
+import regcomments.config as config
+
+
+def main(args):
+    """
+    Download details for comments or documents in index (args.index_file)
+    """
+    if args.documents:
+        doc_type = 'document'
+        dir = Path(args.root_dir)/'documents'
+        id_col = f'document_id'
+    else:
+        doc_type = 'comment'
+        dir = Path(args.root_dir)/'comments'
+        id_col = f'comment_id'
+
+    api = API_request_handler()
+
+    if args.index_file:
+        index_file = args.index_file
+    else:
+        index_file =  Path(args.root_dir)/f'{doc_type}_index.csv'
+
+    print(f'Loading {doc_type} index {index_file}')
+    index_df = pd.read_csv(index_file,usecols=[id_col,'docket_id'])
+
+    print('Scanning existing files')
+    existing = {f.split('.')[0] for d in archives.list_dockets(dir/'details') for f in archives.list_docket_files(dir/'details',d)}
+
+    index_df['exists'] = index_df[id_col].isin(existing)
+
+    remaining_df = index_df[~index_df['exists']]
+
+    print(f"Found details for {index_df['exists'].sum()}/{len(index_df)} ({100*index_df['exists'].sum()/len(index_df):.1f}%) {doc_type}s in the index")
+    print(f'Downloading {len(remaining_df)} missing details files')
+
+    with tqdm(desc='Total progress',total=len(remaining_df)) as pbar:
+
+        # Randomize docket order so that incompletely downloaded data represents a random sample
+        dockets = list(remaining_df[['docket_id']].drop_duplicates().sample(frac=1)['docket_id'])
+        for docket_id in dockets:
+            ids = set(remaining_df.loc[remaining_df['docket_id']==docket_id,id_col])
+
+            details_file = dir/'details'/f'{docket_id}.zip'
+            content_file = dir/'content'/f'{docket_id}.zip'
+
+            for f in details_file,content_file:
+                if not os.path.isdir(os.path.dirname(f)):
+                    os.makedirs(os.path.dirname(f))
+
+            with ZipFile(details_file, 'a', ZIP_DEFLATED) as details_zip, \
+                 ZipFile(content_file, 'a', ZIP_DEFLATED) as content_zip:
+
+                for id in tqdm(ids,desc=f'Getting {docket_id} {doc_type}s',delay=0.01):
+
+                    # Download the document details
+                    try:
+                        details = api.get(doc_type,id)
+                    except ConnectionError as e:
+                        print(e)
+                        pbar.update()
+                        continue
+
+                    # Drop some redundant fields
+                    del details['data']['links']
+                    del details['data']['type']
+                    del details['data']['relationships']
+
+                    # Drop None values from attributes (there are a lot of these)
+                    details['data']['attributes'] = {k:v for k,v in details['data']['attributes'].items() if v is not None}
+
+                    # Separate the comment text from the rest of the details
+                    comment_text = details['data']['attributes'].pop('comment','')
+
+                    # Save details in msgpack format
+                    details_file = f'{id}.msgpack'
+                    details_bytes = dumps(details)
+                    if details_file not in details_zip.namelist():
+                        details_zip.writestr(details_file,details_bytes)
+                    else:
+                        print(f'Warning: Downloaded existing details file {details_file}')
+
+                    # Save comment text as "-0" (attachments will be numbered "-1","-2","-3", and so on)
+                    if comment_text:
+                        text_file = f'{id}-0.txt'
+                        if text_file not in content_zip.namelist():
+                            content_zip.writestr(text_file,comment_text)
+                        else:
+                            print(f'Warning: Attempted to save existing comment text file {text_file}')
+
+                    pbar.update()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument('--documents',action='store_true',dest='documents')
+    parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
+    parser.add_argument('--index_file',type=str)
+
+    args = parser.parse_args()
+
+    main(args)
