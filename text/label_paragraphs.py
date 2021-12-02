@@ -34,6 +34,34 @@ from regcomments.text.utilities import get_raw_pages, get_lines, alpha_chars, un
 def label_line(line):
     """
     Use basic heuristics to classify the line type
+
+    Notes:
+
+
+        Salutations generally follow the form:
+        '\nDear XXXX:\n' or '\nTo XXXX:\n'
+
+        (Though there is also at least one occurence of "\nGentlemen:\n")
+
+        Examples:
+        "\nDear Sir or Madam:\n"
+        "\nTo Whom it may concern:\n"
+        "\nDear Chairman Busis:\n"
+        "\nDear Sir/Madam:\n"
+        "\nGentlemen:\n"
+        "\nDear Administrator Wheeler and Secretary Esper:\n"
+        "\nTo the USDA,\n"
+
+        Note the consistent use of newlines and a colon or comma.
+
+
+        Closing text usually starts with "Sincerely," but other variations
+        are possible such as
+        "\nSincerely Yours,\n"
+        "\Very Truly Yours,\n"
+        "\nBest,\n"
+        "Thank You.\n"
+
     """
 
     alpha = alpha_chars(line)
@@ -49,7 +77,7 @@ def label_line(line):
     if re.fullmatch(r'(Sincerely.{,50}?|.{,50}?Yours.{,50}?|Best|Respectfully.{,50}?),|Thank\s*you.{,50}?',line,flags=re.IGNORECASE):
         return 'closing'
 
-    if re.match(r'(Docket:? |Submitted Electronically|Via Electronic|Electronic Submission|Comments (concerning|regarding|submitted|from)|Re:|Subject:|Attention:)',line,flags=re.IGNORECASE):
+    if re.match(r'(Docket:? |Submitted Electronically|Via Electronic|Electronic Submission|Comments (concerning|regarding|submitted|from)|Re(garding)?:|Sub(ject)?:|Att(ention)?:)',line,flags=re.IGNORECASE):
         return 'subject'
 
     if mean_log_likelihood(line) < -6.5:
@@ -89,15 +117,6 @@ def label_page_lines(lines):
 
     lines_df.loc[lines_df['label'].isin(['subject','salutation']),'label'] = 'intro'
     lines_df.loc[lines_df['label'] == 'closing','label'] = 'closing'
-
-    # # If last line is unlabeled, guess it is "header"
-    # if lines_df.loc[lines_df.index[0],'label'].isnull():
-    #     lines_df.loc[lines_df.index[0],'label'] = 'footer'
-    #
-    # # If last line is unlabeled, guess it is "footer"
-    # if lines_df.iloc[lines_df.index[-1],'label'].isnull():
-    #     lines_df.iloc[lines_df.index[-1],'label'] = 'footer'
-    #
 
     # Propagate labels to fill remaining missing labels
     while lines_df['label'].isnull().any() and lines_df['label'].notnull().any():
@@ -140,7 +159,9 @@ def detect_paragraphs(pages):
     lines_df['sep_len'] = lines_df['sep'].str.len()
     lines_df['end_punct'] = lines_df['text'].str.slice(-1).isin(list(';:.?!'))
     lines_df['end_hyphen'] = lines_df['text'].str.slice(-1) == '-'
-    lines_df['start_lower'] = lines_df['text'].str.match(r'[^A-Z]*[a-z]')
+    lines_df['start_lower'] = lines_df['text'].str.match(r'[^A-Za-z]*[a-z]')
+    lines_df['start_numbered'] = lines_df['text'].str.match(r'#?[0-9]{,3}[\.\)]\s[A-Z]')
+    # lines_df['start_title'] = lines_df['text'].str.match(r'[^A-Za-z]*[A-Z][a-z]')
 
     """
     Try to detect text wrapping
@@ -174,12 +195,13 @@ def detect_paragraphs(pages):
     lines_df['long_text'] = (lines_df['text_len'] > 0.85*lines_df['wrap_len']).astype(float)
     lines_df['long_sep'] = lines_df['sep_len'] > lines_df['sep_len'].quantile(0.75)
 
-    lines_df['join_score'] = 1 \
+    lines_df['join_score'] = 2 \
                             + lines_df['long_text'] \
                             + lines_df['end_hyphen'] \
-                            + 2*lines_df['start_lower'].shift(-1,fill_value=0) \
+                            + lines_df['start_lower'].shift(-1,fill_value=0) \
                             - lines_df['long_sep'] \
-                            - 2*lines_df['end_punct']
+                            - lines_df['start_numbered'] \
+                            - 3*lines_df['end_punct']
 
     # lines_df['same_label'] = lines_df['label'] == lines_df['label']
 
@@ -202,196 +224,6 @@ def detect_paragraphs(pages):
                                 })
 
     return paragraphs_df
-
-
-
-    # # If no joining was done, return original lines
-    # paragraphs_df = lines_df[['page','text','alpha','salutation','closing','subject']]
-    #
-    # return paragraphs_df
-
-
-#
-#
-# def detect_paragraphs(pages):
-#     """
-#     Attempt to identify paragraphs the text using heuristics to detect and join
-#     lines that have been broken by text wrapping and page breaks.
-#     """
-#     lines_df = pd.concat([pd.DataFrame(list(get_lines(page_text)),columns=['text','sep']) \
-#                           .assign(page=page_number)
-#                           for page_number,page_text in enumerate(pages)])
-#
-#     """
-#     Drop:
-#     -Lines that have few or no alphabetic characters (these are often page numbers or OCR garbage)
-#     -Lines that only say "Page #", or something similar
-#     """
-#     lines_df['alpha'] = lines_df['text'].apply(alpha_chars)
-#     lines_df = lines_df[lines_df['alpha'].str.len() >= 3]
-#     lines_df = lines_df[lines_df['alpha'].str.lower() != 'page']
-#
-#     """
-#     Build features for choosing whether to join
-#     """
-#     lines_df['text_len'] = lines_df['text'].str.len()
-#     lines_df['sep_len'] = lines_df['sep'].str.len()
-#     lines_df['end_punct'] = lines_df['text'].str.slice(-1).isin(list(';:.?!'))
-#     lines_df['end_hyphen'] = lines_df['text'].str.slice(-1) == '-'
-#     lines_df['start_lower'] = (lines_df['alpha'].str.slice(0,1) == lines_df['alpha'].str.slice(0,1).str.lower())
-#     lines_df['salutation'] = lines_df['text'].str.fullmatch(r'(Dear |To |Ladies|Gentlemen).{,500}?[:;,]',case=False) \
-#                                 | lines_df['text'].str.match(r'(To|From): ',case=False) \
-#                                 & ~lines_df['start_lower']
-#     lines_df['subject'] = lines_df['text'].str.match(r'(Docket:? |Submitted Electronically|Via Electronic|Electronic Submission|Comments (concerning|regarding|submitted|from)|Re:|Subject:|Attention:)',case=False)
-#     lines_df['closing'] = lines_df['text'].str.fullmatch(r'(Sincerely.{,50}?|.{,50}?Yours.{,50}?|Best|Respectfully.{,50}?),',case=False)
-#
-#
-#     #
-#     #
-#     #
-#     # lines_df['likelyhood'] = lines_df['text'].apply(mean_log_likelihood)
-#     # lines_df = lines_df[lines_df['likelyhood'] > -7]
-#
-#
-#     """
-#     Try to detect text wrapping
-#
-#     There are basically two types of paragraphs:
-#     - One-liners like addresses, names, dates and titles. These are usually <40 chars.
-#     - Body paragraphs, usually much longer than 40 chars
-#
-#     If paragraphs are split by line wrapping, there will be a large number of
-#     lines of similar length, especially once excluding paragraphs with < 40 chars.
-#
-#     One complication is that the length of lines can change within the
-#     document, though there are usually blocks with the same length. This
-#     code assumes that the wrap length will be constant for each page.
-#     """
-#
-#     # Estimate wrap lengths for each page
-#     long_lines_df = lines_df[lines_df['text_len'] >= 40]
-#
-#     if len(long_lines_df):
-#
-#         wrap_len_df = long_lines_df.groupby('page')['text_len'].quantile(0.9).to_frame('wrap_len').reset_index()
-#
-#         lines_df = pd.merge(lines_df,wrap_len_df,'left',on='page')
-#
-#         lines_df['wrap_len'] = lines_df['wrap_len'].fillna(lines_df['wrap_len'].median())
-#
-#         lines_df['long_text'] = (lines_df['text_len'] > 0.85*lines_df['wrap_len']).astype(float)
-#
-#         """
-#         Join all lines unless:
-#         - The first line ends with [;:.?!] AND the second line starts with uppercase
-#         - Either line is flagged as salutation, subject, or closing
-#         """
-#         # lines_df['join'] = lines_df['long_text'] \
-#         #                     & ~(lines_df['end_punct'] & lines_df['start_lower'].shift(-1,fill_value=False)) \
-#         #                     & ~lines_df[['salutation','subject','closing']].any(axis=1) \
-#         #                     & ~lines_df[['salutation','subject','closing']].any(axis=1).shift(-1,fill_value=0)
-#
-#         #     lines_df['join'] = ~(lines_df['end_punct'] & lines_df['start_lower'].shift(-1,fill_value=False)) \
-#         #                      & ~lines_df[['salutation','subject','closing']].any(axis=1) \
-#         #                      & ~lines_df[['salutation','subject','closing']].any(axis=1).shift(-1,fill_value=0)
-#
-#         lines_df['long_sep'] = lines_df['sep_len'] > lines_df['sep_len'].quantile(0.75)
-#
-#         lines_df['join_score'] = 1 \
-#                                 + lines_df['long_text'] \
-#                                 + lines_df['end_hyphen'] \
-#                                 + 2*lines_df['start_lower'].shift(-1,fill_value=0) \
-#                                 - lines_df['long_sep'] \
-#                                 - 2*lines_df['end_punct'] \
-#
-#         lines_df['join'] = (lines_df['join_score'] > 0) \
-#                             & ~lines_df[['salutation','subject','closing']].any(axis=1) \
-#                             & ~lines_df[['salutation','subject','closing']].any(axis=1).shift(-1,fill_value=0)
-#
-#         """
-#         If it appears that the text has been wrapped, try to join wrapped lines
-#         """
-#
-#         if lines_df[lines_df['text_len'] >= 40]['join'].mean() > 0.25:
-#
-#             lines_df['p'] = (1-lines_df['join'].shift(1,fill_value=0)).cumsum()
-#
-#             paragraphs_df = lines_df.groupby('p').agg({
-#                                         'page':'min',
-#                                         'text':lambda x: '\n'.join(x),
-#                                         'alpha':lambda x: ''.join(x),
-#                                         'salutation':'any',
-#                                         'closing':'any',
-#                                         'subject':'any'
-#                                         })
-#
-#             return paragraphs_df
-#
-#     # If no joining was done, return original lines
-#     paragraphs_df = lines_df[['page','text','alpha','salutation','closing','subject']]
-#
-#     return paragraphs_df
-#
-#
-# def label_paragraphs(paragraphs_df):
-#     """
-#     Classify paragraphs into mutually exclusive categories:
-#     -intro: lines up to and including the salutation on that page
-#     -closing: From the closing line to the end of that page
-#     -body: Non-intro, non-closing paragraphs with at least 40 alpha chars
-#     -other: Everything else (short paragraphs basically)
-#     """
-#
-#     labeled_pages = []
-#     for page,page_df in paragraphs_df.groupby('page'):
-#
-#         page_df['likelyhood'] = page_df['text'].apply(mean_log_likelihood)
-#
-#         page_df['body'] = (page_df['likelyhood'] > -6.5) & (page_df['alpha'].str.len() > 40)
-#
-#         # page_df['body'] = (paragraphs_df['alpha'].str.len() >= 50) \
-#         #                 & (paragraphs_df['alpha'].str.len() > 0.5*paragraphs_df['text'].str.len())
-#         page_df.loc[page_df['body'],'label'] = 'body'
-#
-#         page_df.loc[page_df['salutation'],'label'] = 'intro'
-#         page_df.loc[page_df['subject'],'label'] = 'intro'
-#         page_df.loc[page_df['closing'],'label'] = 'closing'
-#
-#         # If page has a salutation, label lines up to that point as "intro"
-#         if page_df['salutation'].any() == 1:
-#             page_df.loc[page_df['salutation'].cumsum() == 0,'label'] = 'intro'
-#
-#         # If page has a closing, label after up to that point as "closing"
-#         if page_df['closing'].any() == 1:
-#             page_df.loc[page_df['closing'].cumsum() == 1,'label'] = 'closing'
-#
-#         # Propagate labels to fill remaining missing lines
-#         while page_df['label'].isnull().any() and page_df['label'].notnull().any():
-#             page_df['label'] = page_df['label'].fillna(method='ffill',limit=1)
-#             page_df['label'] = page_df['label'].fillna(method='bfill',limit=1)
-#
-#         # Set very short non-body paragraphs to "other"
-#         page_df.loc[(page_df['likelyhood'] <= -7) & (page_df['label'] == 'body'),'label'] = 'other'
-#         # page_df.loc[(page_df['alpha'].str.len() < 30) & (page_df['label'] == 'body'),'label'] = 'other'
-#
-#         # Fill any remaining unlabeled paragraphs as "other"
-#         page_df['label'] = page_df['label'].fillna('other')
-#
-#         labeled_pages.append(page_df[['page','label','text']])
-#
-#     labeled_df = pd.concat(labeled_pages)
-#
-#     return labeled_df.reset_index().rename(columns={'index':'p'})
-
-
-# def get_labeled_pagraphs(content_html):
-#     pages = list(unique_texts(get_raw_pages(content_html)))
-#     if pages:
-#         paragraphs_df = detect_paragraphs(pages)
-#         if len(paragraphs_df):
-#             labeled_df = label_paragraphs(paragraphs_df)
-#
-#             return labeled_df
 
 
 def main(args):

@@ -5,16 +5,16 @@
 # API INFO: https://open.gsa.gov/api/regulationsgov/
 # -------------------------------------------------------------------------------
 
-from requests import get, Timeout, Session, ConnectionError
+from requests import Timeout, Session, ConnectionError
 from requests.adapters import HTTPAdapter
 from requests.packages.urllib3.util.retry import Retry
 from datetime import datetime, timezone, timedelta
 import pytz
 from time import time, sleep
 from tqdm import tqdm
-from re import sub
 
 import regcomments.config as config
+
 
 class API_request_handler:
     _document_url = 'https://api.regulations.gov/v4/documents'
@@ -29,7 +29,7 @@ class API_request_handler:
     _TOO_MANY_REQUESTS_WAIT_TIME = 10*60
 
     _TIMEOUT = 12 #Seconds till request timesout
-    _MAX_RETRIES = 3
+    _MAX_RETRIES = 0
     _RETRY_TIME = 10
 
     #Get API keys from config file
@@ -64,7 +64,7 @@ class API_request_handler:
         key = sorted(self.key_use_times.keys(),key=self._key_priority)[0]
         use_times = self.key_use_times[key]
 
-        #Check if key has uses remaining
+        # Check if key has uses remaining
         if len(use_times) >= self._MAX_USES_PER_KEY:
 
             # If not, wait until the next use is available
@@ -78,15 +78,13 @@ class API_request_handler:
         # print(f'Using {key} ({len(self.key_use_times[key])})')
         return key
 
-
     def _wait(self,seconds: int,pbar_desc='Waiting'):
 
-            if self.show_pbar:
-                for i in tqdm(range(seconds),desc=pbar_desc,delay=1.1):
-                    sleep(1)
-            else:
-                sleep(seconds)
-
+        if self.show_pbar:
+            for i in tqdm(range(seconds),desc=pbar_desc,delay=1.1):
+                sleep(1)
+        else:
+            sleep(seconds)
 
     def _get_with_key(self, url, params=None):
         if not params:
@@ -94,7 +92,7 @@ class API_request_handler:
 
         for i in range(self._MAX_RETRIES+1):
 
-            sleep(self.api_delay) #Artifical delay: API does not like requests coming in too quickly
+            sleep(self.api_delay)  # Artifical delay: API does not like requests coming in too quickly
 
             # Choose key with fewest recent requests and update uses
             key = self._use_key()
@@ -106,27 +104,27 @@ class API_request_handler:
             try:
                 response = s.get(url, params=params, timeout=self._TIMEOUT)
             except Timeout:
-                print(f'408 REQUEST TIMEOUT: waiting {self._RETRY_TIME} seconds to retry')
-                self._wait(self._RETRY_TIME)
-                continue
+                if i < self._MAX_RETRIES:
+                    print(f'408 REQUEST TIMEOUT: waiting {self._RETRY_TIME} seconds to retry')
+                    self._wait(self._RETRY_TIME)
+                    continue
 
             except ConnectionError:
-                print(f'503 CONNECTION ERROR: waiting {self._RETRY_TIME} seconds to retry')
-                self._wait(self._RETRY_TIME)
-                continue
+                if i < self._MAX_RETRIES:
+                    print(f'503 CONNECTION ERROR: waiting {self._RETRY_TIME} seconds to retry')
+                    self._wait(self._RETRY_TIME)
+                    continue
 
             if response.status_code == 200:
                 return response
 
             elif response.status_code == 429:
                 # API rate limit hit. Keys may have already been used before starting this script.
-
-                print(f'429 TOO MANY REQUESTS: waiting {self._TOO_MANY_REQUESTS_WAIT_TIME/60:.1f} min to retry')# and waiting {self._RETRY_TIME} seconds to retry')
+                print(f'429 TOO MANY REQUESTS: waiting {self._TOO_MANY_REQUESTS_WAIT_TIME/60:.1f} min to retry')
                 self._wait(self._TOO_MANY_REQUESTS_WAIT_TIME)
 
                 # Restart retry count with recursive call
                 return self._get_with_key(url,params)
-
 
             elif response.status_code == 403:
                 print(f'403 INVALID API KEY: Dropping key {key}')
@@ -137,11 +135,11 @@ class API_request_handler:
                     raise RuntimeError('No valid keys remaining')
 
             else:
-                print(f'ERROR {response.status_code}: waiting {self._RETRY_TIME} seconds to retry')
-                self._wait(self._RETRY_TIME)
+                if i < self._MAX_RETRIES:
+                    print(f'ERROR {response.status_code}: waiting {self._RETRY_TIME} seconds to retry')
+                    self._wait(self._RETRY_TIME)
 
-        raise ConnectionError(f'Get failed for:\n\t{url=}\n\t{params=}\n\t{self._MAX_RETRIES=}\n\t{self._RETRY_TIME=}')
-
+        raise ConnectionError(f'\nGet failed for:\n\t{url=}\n\t{params=}\n\t{self._MAX_RETRIES=}\n\t{self._RETRY_TIME=}')
 
     def _iter_search_results(self, url, params=None):
 
@@ -208,7 +206,7 @@ class API_request_handler:
                 page_count = 1
                 continue
 
-            elif len(results) < self._MAX_PER_PAGE: #Last page is not full item is done
+            elif len(results) < self._MAX_PER_PAGE:   # Last page is not full item is done
                 if i < est_total_results:
                     print(f'Warning: Retrieved only {i}/{est_total_results} estimated total results')
                     print(f'{est_total_results-i}/{est_total_results} results may have been missed')
@@ -216,7 +214,6 @@ class API_request_handler:
                 break
 
             page_count += 1
-
 
     def search(self, url, params=None, pbar_desc=None):
         if not params:
@@ -233,7 +230,6 @@ class API_request_handler:
         else:
             for result,i,total in search_results:
                 yield result
-
 
     def get(self,url,id):
         if url == 'docket':

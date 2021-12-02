@@ -8,6 +8,7 @@ This file contains helper functions for saving and loading files from zipped
 docket-level archives
 """
 
+
 def list_dockets(dir):
     """
     Returns a list of available docket archives located in the dir
@@ -26,6 +27,9 @@ def iter_docket_files(dir, docket_ids=None, errors='warn',content=True):
 
     if docket_ids is None:
         docket_ids = list_dockets(dir)
+
+    if isinstance(docket_ids,str):
+        docket_ids = [docket_ids]
 
     for docket_id in docket_ids:
         docket_zip = Path(dir)/f'{docket_id}.zip'

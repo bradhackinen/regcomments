@@ -4,9 +4,9 @@ from datetime import datetime
 from pathlib import Path
 from tqdm import tqdm
 import pandas as pd
-from inflection import underscore
+# from inflection import underscore
 
-from regcomments.data_collection.api import API_request_handler
+from regcomments.download.regulations_gov.api import API_request_handler
 import regcomments.config as config
 
 
@@ -31,17 +31,18 @@ def main(args):
         os.makedirs(dir)
 
     """
-    Step 1: Identify rulemaking dockets
+    Step 1: Identify dockets
 
     There are ~50k rulemaking dockets in total --> ~200 api calls
     """
     if not args.skip_dockets:
-        docket_params = {
-                        'filter[lastModifiedDate][ge]':args.start_date,
-                        'filter[docketType]':'Rulemaking'
-                        }
+        docket_params = {'filter[lastModifiedDate][ge]':args.start_date}
+
+        if args.rulemaking_only:
+            docket_params['filter[docketType]']:'Rulemaking'
+
         docket_results = list(api.search('dockets',docket_params,
-                                pbar_desc='Getting Rulemaking Dockets'))
+                                            pbar_desc='Getting regulations.gov Dockets'))
 
         docket_info = [dict(docket_id=result['id'],**result['attributes'])
                             for result in docket_results]
@@ -52,6 +53,7 @@ def main(args):
                                             'lastModifiedDate':'last_modified',
                                             'agencyId':'agency_id',
                                             'objectId':'object_id',
+                                            'docketType':'docket_type'
                                             }) \
                             .sort_values('last_modified') \
                             .drop_duplicates(subset='docket_id',keep='last')
@@ -63,9 +65,8 @@ def main(args):
     else:
         dockets_df = pd.read_csv(docket_file)
 
-
     """
-    Step 2: List all rulemaking Notice, Proposal and Rule documents
+    Step 2: List all Notice, Proposal and Rule documents
 
     There are ~400k of these documents in total --> ~1,600 api calls
     """
@@ -77,8 +78,8 @@ def main(args):
                                 'filter[documentType]': document_type
                                 }
 
-            document_results= list(api.search('documents',document_params,
-                                        pbar_desc=f'Getting {document_type}s'))
+            document_results = list(api.search('documents',document_params,
+                                                pbar_desc=f'Getting {document_type}s'))
 
             document_info.extend([dict(document_id=result['id'],**result['attributes'])
                                     for result in document_results])
@@ -99,20 +100,25 @@ def main(args):
                             .sort_values('last_modified') \
                             .drop_duplicates(subset='document_id',keep='last')
 
+        # # Repair missing docket ids by truncating document_id
+        # no_docket = documents_df['docket_id'].isnull()
+        # documents_df.loc[no_docket,'docket_id'] = [d.rsplit('-',1)[0] for d in documents_df.loc[no_docket,'document_id']]
+
         print(f'Found {len(documents_df)} unique documents')
 
-        # Keep only rulemaking documents
-        is_rulemaking = documents_df['docket_id'].isin(dockets_df['docket_id'])
-        documents_df = documents_df[is_rulemaking]
+        if args.rulemaking_only:
+            # Keep only rulemaking documents
+            rulemaking_dockets = set(dockets_df[dockets_df['docket_type'] == 'Rulemaking']['docket_id'])
+            is_rulemaking = documents_df['docket_id'].isin(rulemaking_dockets)
+            documents_df = documents_df[is_rulemaking]
 
-        print(f'{len(documents_df)} in rulemaking dockets')
+            print(f'{len(documents_df)} in rulemaking dockets')
 
-        print(f'Saving rulemaking documents as {document_file}')
+        print(f'Saving document index as {document_file}')
         documents_df.to_csv(document_file,index=False)
 
     else:
         documents_df = pd.read_csv(document_file)
-
 
     """
     Step 3: List all comments
@@ -148,7 +154,7 @@ def main(args):
                             .sort_values('last_modified') \
                             .drop_duplicates(subset='comment_id',keep='last')
 
-        print(f'Found {len(comments_df)} comments on rulemaking documents')
+        print(f'Found {len(comments_df)} comments on indexed documents')
 
         print(f'Updating {comment_file}')
         # Update existing document index with new results
@@ -163,7 +169,7 @@ def main(args):
 
         comments_df.to_csv(comment_file,index=False)
 
-        print(f'Final comment index contains {len(comments_df)} rulemaking comments')
+        print(f'Final comment index contains {len(comments_df)} comments')
 
 
 if __name__ == "__main__":
@@ -174,6 +180,7 @@ if __name__ == "__main__":
     parser.add_argument('--skip_dockets',action='store_true',dest='skip_dockets')
     parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
     parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
+    parser.add_argument('--rulemaking_only',action='store_true',dest='rulemaking_only')
 
     args = parser.parse_args()
 

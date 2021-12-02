@@ -1,10 +1,8 @@
-import os
 import argparse
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
 from time import sleep
-from requests import get, Timeout
-import pandas as pd
+from requests import get, Timeout, ConnectionError
 from tqdm import tqdm
 from msgpack import loads
 
@@ -13,6 +11,7 @@ import regcomments.config as config
 
 _RETRY_TIME = 10
 _MAX_RETRIES = 3
+
 
 def main(args):
     if args.documents:
@@ -44,7 +43,7 @@ def main(args):
                     # Documents can have formats listed in the attributes
                     if 'fileFormats' in details['data']['attributes']:
                         file_formats = details['data']['attributes']['fileFormats']
-                        if file_formats: #file_formats can be None
+                        if file_formats:   # file_formats can be None
                             for file_format in file_formats:
                                 url = file_format['fileUrl']
                                 format = file_format['format']
@@ -58,7 +57,7 @@ def main(args):
                             order = included['attributes']['docOrder']
                             assert order > 0
                             file_formats = included['attributes']['fileFormats']
-                            if file_formats: #file_formats can be None
+                            if file_formats:   # file_formats can be None
                                 for file_format in file_formats:
                                     url = file_format['fileUrl']
                                     format = file_format['format']
@@ -67,7 +66,7 @@ def main(args):
                                     if save_name not in existing:
                                         download_list.append({'url':url,'save_name':save_name})
 
-                for download in tqdm(download_list,desc=f'Downloading attachments for {docket_id}',delay=0.01):
+                for download in tqdm(download_list,desc=f'Downloading content for {docket_id}',delay=0.01):
                     sleep(config.api_delay)
                     for attempt in range(_MAX_RETRIES):
                         try:
@@ -84,6 +83,9 @@ def main(args):
                         except Timeout:
                             print(f'Downloading {download["save_name"]} timed out')
 
+                        except ConnectionError:
+                            print(f'Downloading {download["save_name"]} failed with ConnectionError')
+
                         print(f'Waiting {_RETRY_TIME} seconds to retry')
                         sleep(_RETRY_TIME)
 
@@ -91,13 +93,13 @@ def main(args):
                         print(f'Download failed for {download}')
                         n_failed += 1
 
-        except BadZipFile as e:
+        except BadZipFile:
             # If a zipfile is currently being written by the details downloader,
             # it will raise a BadZipFile error. Skip docket and continue.
             print(f'BadZipFile: {docket_id}')
 
     print(f'Found {n_existing} existing content files')
-    print(f'Downloaded {n_downloaded} new attachments ({n_failed} downloads failed)')
+    print(f'Downloaded {n_downloaded} content files ({n_failed} downloads failed)')
 
 
 if __name__ == "__main__":

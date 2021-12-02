@@ -37,7 +37,7 @@ def tika_handler(port=config.tika_server_port,start_time=3,verbose=False):
         tika_process.kill()
 
 
-def score_extracted(content_html,min_line_len=40):
+def score_extracted(content_html,min_score,min_line_len=40):
 
     lines = [line for page in get_raw_pages(content_html) for line in page.split('\n') if len(line) > min_line_len]
 
@@ -52,19 +52,17 @@ def score_extracted(content_html,min_line_len=40):
 
     # Drop the most exteme lines (some comments have one or two very low scoring lines)
     lines_df = lines_df[lines_df['likelihood'] >= lines_df['likelihood'].quantile(0.1)]
-    # lines_df = lines_df[lines_df['likelihood'] > -7]
 
     if not len(lines_df):
         raise Exception('No lines with mean log likelihood > -7')
 
-    # score = lines_df['likelihood'].mean()
-    # score = lines_df['likelihood'].quantile(0.1)
-
-    # # Compute weighted mean of likelihood (approximates scoring over whole document)
+    # Compute weighted mean of likelihood (approximates scoring over whole document)
     score = (lines_df['likelihood'] * lines_df['text_len']).sum()/lines_df['text_len'].sum()
 
-    return score
+    if score < min_score:
+        raise Exception(f'Quality score {score:.1f} < {min_score}')
 
+    return score
 
 
 def main(args):
@@ -79,13 +77,20 @@ def main(args):
 
     os.makedirs(dir/'parsed', exist_ok=True)
 
+    failure_log = dir/'parsed_failed.txt'
+
     n_tika = config.tika_n_workers
     format_order = {format:i for i,format in enumerate(config.format_priority)}
+
+    if not args.retry_failed:
+        with open(failure_log,'r') as f:
+            to_skip = {line.split(' ',1)[0] for line in f.readlines()}
+            print(f'Found {len(to_skip)} previously failed content files in {failure_log} (these will be skipped)')
 
     n_existing = 0
     n_parsed = 0
     n_failed = 0
-    with tika_handler(verbose=args.verbose) as tika_url:
+    with tika_handler(port=args.port,verbose=args.verbose) as tika_url:
         for docket_id in archives.list_dockets(dir/'content'):
             content_file = dir/'content'/f'{docket_id}.zip'
             parsed_file = dir/'parsed'/f'{docket_id}.zip'
@@ -124,7 +129,7 @@ def main(args):
                     n_existing += len(existing)
 
                     # Identify remaining content_ids
-                    remaining = [id for id in content_formats.keys() if id not in existing]
+                    remaining = [id for id in content_formats.keys() if id not in (existing | to_skip)]
 
                     # if 'EPA-HQ-OAR-2014-0827-0971-1' in remaining:
                     #     remaining = ['EPA-HQ-OAR-2014-0827-0971-1','FWS-R9-MB-2008-0032-0071-1']
@@ -142,7 +147,7 @@ def main(args):
                         """
                         futures = []
 
-                        def start_parsing(id,format,pdf_ocr=False):
+                        def start_parsing_format(id,format,pdf_ocr=False):
 
                             tika_headers = {'X-Tika-OCRpageSeparator':'__page_separator__',
                                             'X-Tika-PDFextractInlineImages':'false'}
@@ -160,14 +165,50 @@ def main(args):
                                 """
                                 data = b'<html>'+data + b'</html>'
 
+                            if format == 'pdf' and not pdf_ocr:
+                                '''
+                                Set a different min score for non-ocr'ed pdfs so
+                                that we can trigger OCR if the score is not great
+                                '''
+                                min_score = args.ocr_pdf_score
+
+                            elif format == 'htm' and id.startswith('CMS'):
+                                '''
+                                CMS html comments have a special format that
+                                includes headers and other info at the top.
+                                Skip quality verification.
+                                '''
+                                min_score = 0
+
+                            else:
+                                min_score = args.min_score
+
                             future = session.put(tika_url+'/rmeta/html',data=data,
                                                  timeout=config.tika_timeout,headers=tika_headers)
+
                             future.id = id
                             future.format = format
                             future.pdf_ocr = pdf_ocr
+                            future.min_score = min_score
+
                             futures.append(future)
 
                             return future
+
+                        def finish_parsing_format(future):
+                            response = future.result()
+
+                            if response.status_code != 200:
+                                raise Exception(f'Status code {response.status_code}')
+
+                            parsed = response.json()[0]
+                            content_html = parsed['X-TIKA:content']
+
+                            if future.min_score < 0:
+                                # Check char bigram score
+                                score_extracted(content_html,future.min_score)
+
+                            return content_html
 
                         with tqdm(total=len(remaining),desc=f'Parsing {docket_id}',delay=0.01) as pbar:
 
@@ -175,7 +216,7 @@ def main(args):
                             for i in range(min(n_tika,len(remaining))):
                                 id = remaining.pop(0)
                                 format = content_formats[id].pop(0)
-                                start_parsing(id,format)
+                                start_parsing_format(id,format)
 
                             # Continue parsing as jobs are completed
                             while remaining or futures:
@@ -183,33 +224,7 @@ def main(args):
                                 id = future.id
 
                                 try:
-                                    response = future.result()
-
-                                    if response.status_code != 200:
-                                        raise Exception(f'Status code {response.status_code}')
-
-                                    parsed = response.json()[0]
-                                    content_html = parsed['X-TIKA:content']
-
-                                    if format == 'htm' and id.startswith('CMS'):
-                                        """
-                                        CMS html comments have a special format that
-                                        includes headers and other info at the top.
-                                        Skip quality verification.
-                                        """
-                                        pass
-
-                                    else:
-
-                                        score = score_extracted(content_html)
-
-                                        # print(f'{id}.{future.format} quality score: {score:.1f} ')
-                                        if score < -7:
-                                            raise Exception(f'Quality score {score:.1f} < -7')
-
-                                        elif score < -6 and future.format == 'pdf' and not future.pdf_ocr:
-                                            # Raise an error when embedded pdf text has a low score so that it gets OCRed (below)
-                                            raise Exception(f'Quality score {score:.1f} < -6 on pdf')
+                                    content_html = finish_parsing_format(future)
 
                                     if id+'.html' not in parsed_zip.namelist():  # Double check file doesn't already exist
                                         parsed_zip.writestr(id+'.html',content_html)
@@ -224,15 +239,20 @@ def main(args):
                                     if future.format == 'pdf' and not future.pdf_ocr:
                                         # Try PDF again, this time with OCR!
                                         print(f'Retrying {id} with OCR ({e})')
-                                        start_parsing(id,'pdf',pdf_ocr=True)
+                                        start_parsing_format(id,'pdf',pdf_ocr=True)
 
                                     elif content_formats[id]:
                                         # Attempt parsing the next format
                                         format = content_formats[id].pop(0)
-                                        start_parsing(id,format)
+                                        start_parsing_format(id,format)
 
                                     else:
                                         print(f'Parsing {id} failed ({e})')
+
+                                        # Record failure in the log
+                                        with open(failure_log,'a') as f:
+                                            f.write(f'\n{id} {e}')
+
                                         n_failed += 1
                                         pbar.update()
 
@@ -242,7 +262,7 @@ def main(args):
                                 if remaining and len(futures) < n_tika:
                                     id = remaining.pop(0)
                                     format = content_formats[id].pop(0)
-                                    start_parsing(id,format)
+                                    start_parsing_format(id,format)
 
             except BadZipFile:
                 # If a zipfile is currently being written by the content downloader,
@@ -254,17 +274,99 @@ def main(args):
 
 
 if __name__ == "__main__":
+
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--test',action='store_true',dest='test')
     parser.add_argument('--verbose',action='store_true',dest='verbose')
     parser.add_argument('--overwrite',action='store_true',dest='overwrite')
+    parser.add_argument('--retry_failed',action='store_true',dest='retry_failed')
     parser.add_argument('--documents',action='store_true',dest='documents')
     parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
+    parser.add_argument('--port',type=int,default=config.tika_server_port)
+    parser.add_argument('--min_score',type=float,default=-7)
+    parser.add_argument('--ocr_pdf_score',type=float,default=-6)
 
     args = parser.parse_args()
 
     main(args)
 
 
-len(alpha_chars('see attached comment from BP'))
+# len(alpha_chars('see attached comment from BP'))
+
+
+
+                        # with tqdm(total=len(remaining),desc=f'Parsing {docket_id}',delay=0.01) as pbar:
+                        #
+                        #     # Start initial jobs
+                        #     for i in range(min(n_tika,len(remaining))):
+                        #         id = remaining.pop(0)
+                        #         format = content_formats[id].pop(0)
+                        #         start_parsing_format(id,format)
+                        #
+                        #     # Continue parsing as jobs are completed
+                        #     while remaining or futures:
+                        #         future = next(as_completed(futures))
+                        #         id = future.id
+                        #
+                        #         try:
+                        #             response = future.result()
+                        #
+                        #             if response.status_code != 200:
+                        #                 raise Exception(f'Status code {response.status_code}')
+                        #
+                        #             parsed = response.json()[0]
+                        #             content_html = parsed['X-TIKA:content']
+                        #
+                        #             if format == 'htm' and id.startswith('CMS'):
+                        #                 """
+                        #                 CMS html comments have a special format that
+                        #                 includes headers and other info at the top.
+                        #                 Skip quality verification.
+                        #                 """
+                        #                 pass
+                        #
+                        #             else:
+                        #
+                        #                 score = score_extracted(content_html)
+                        #
+                        #                 # print(f'{id}.{future.format} quality score: {score:.1f} ')
+                        #                 if score < -7:
+                        #                     raise Exception(f'Quality score {score:.1f} < -7')
+                        #
+                        #                 elif score < -6 and future.format == 'pdf' and not future.pdf_ocr:
+                        #                     # Raise an error when embedded pdf text has a low score so that it gets OCRed (below)
+                        #                     raise Exception(f'Quality score {score:.1f} < -6 on pdf')
+                        #
+                        #             if id+'.html' not in parsed_zip.namelist():  # Double check file doesn't already exist
+                        #                 parsed_zip.writestr(id+'.html',content_html)
+                        #                 n_parsed += 1
+                        #             else:
+                        #                 n_existing += 1
+                        #
+                        #             pbar.update()
+                        #
+                        #         except Exception as e:
+                        #
+                        #             if future.format == 'pdf' and not future.pdf_ocr:
+                        #                 # Try PDF again, this time with OCR!
+                        #                 print(f'Retrying {id} with OCR ({e})')
+                        #                 start_parsing_format(id,'pdf',pdf_ocr=True)
+                        #
+                        #             elif content_formats[id]:
+                        #                 # Attempt parsing the next format
+                        #                 format = content_formats[id].pop(0)
+                        #                 start_parsing_format(id,format)
+                        #
+                        #             else:
+                        #                 print(f'Parsing {id} failed ({e})')
+                        #                 n_failed += 1
+                        #                 pbar.update()
+                        #
+                        #         futures.remove(future)
+                        #
+                        #         # Start a new job
+                        #         if remaining and len(futures) < n_tika:
+                        #             id = remaining.pop(0)
+                        #             format = content_formats[id].pop(0)
+                        #             start_parsing_format(id,format)

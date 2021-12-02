@@ -9,27 +9,27 @@
 3) In "attached" one-liner
 
 
-'_____'s comments'
-'_____' comments'
-'____ comment: '
-'____ comments'
+" ____ 's comments"
+" ____ ' comments"
+" ____ comment: "
+" ____ comments"
 
 
 near "thank you"
 
-first line
-last line
+first line (header)
+last line (footer)
 
 
 In intro:
 \n___ 'requests/urges/supports/recommends/appreciates/would like/agrees/welcomes/respectfully submits/herein submits/is pleased to submit/submits/files these comments' (<-- transitive and intransitive verbs)
-'
-on behalf of' ___
-'from:'____
 
-'comment by' ___
-'comments of/from' ___
-'submitted ' ___
+"on behalf of ____"
+"from: ____"
+
+"comment by' ___
+"comments of/from' ___
+"submitted ' ___
 
 
 

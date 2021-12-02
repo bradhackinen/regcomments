@@ -22,22 +22,6 @@ import regcomments.config as config
 from regcomments.text.utilities import fingerprint, paragraphs_html_to_df
 
 
-
-
-jaccard_threshold = 0.9
-#
-# def df_to_string(df,**kwargs):
-#     buffer = StringIO()
-#     df.to_csv(**kwargs)
-#     return buffer.getvalue()
-#
-# def df_from_string(s,**kwargs):
-#     buffer = StringIO(s)
-#     return pd.read_csv(buffer,**kwargs)
-
-# def standardize_whitespace(text):
-#     text = re.sub(r'\s+',' ',text)
-
 def main(args):
 
     if args.documents:
@@ -81,7 +65,7 @@ def main(args):
 
                     body_df = paragraphs_df[paragraphs_df['label'] == 'body'][['text']].copy()
 
-                    body_df['text'] = [re.sub(r'\s+',' ',s) for s in body_df['text']]
+                    body_df['text'] = [re.sub(r'\s+',' ',s).strip() for s in body_df['text']]
 
                     body_df = body_df.drop_duplicates()
 
@@ -93,12 +77,13 @@ def main(args):
 
                 # Identify unique paragraphs
                 fingerprints = [fingerprint(text) for text in corpus_df['text']]
-                corpus_df['group'] = vminhash.jaccard_cluster(fingerprints,threshold=jaccard_threshold)
+                corpus_df['group'] = vminhash.jaccard_cluster(fingerprints,threshold=0.9)
                 grouper = corpus_df.groupby('group')
-                corpus_df['par_id'] = grouper.ngroup()
+                corpus_df['p'] = grouper.ngroup()
 
                 # Build index to unique paragraphs
-                index_df = corpus_df[['comment_id','par_id']]
+                index_df = corpus_df[['comment_id','p']]
+                index_df = index_df.drop_duplicates()
 
                 # Concatenate unique paragraphs
                 corpus = '\n'.join(grouper['text'].first())
@@ -134,31 +119,27 @@ if __name__ == "__main__":
 
     main(args)
 
-# else:
-#     # Test code for interactive debugging
-#     docket_id = 'format_sample'
-#     # docket_id = 'SSA-2008-0015'
-#     # content_id = 'SSA-2008-0015-0005-0'
-#     content_id = 'DOT-OST-1998-4043-0068-1'
-#     # content_id = 'CMS-2015-0033-0418-1'
-#
-#     dir = Path(config.project_dir)/'test'/'text_extraction'
-#     paragraphs_file = dir/'paragraphs'/f'{docket_id}.zip'
-#
-#     with ZipFile(paragraphs_file, 'r', ZIP_DEFLATED) as parsed_zip:
-#         paragraphs_html = parsed_zip.read(f'{content_id}.html')
-#         paragraphs_df = paragraphs_html_to_df(paragraphs_html)
-#
-#         body_df = paragraphs_df[paragraphs_df['label'] == 'body'][['text']].copy()
-#
-#         body_df['text'] = [re.sub(r'\s+',' ',s) for s in body_df['text']]
-#
-#         body_df = body_df.drop_duplicates()
-#
-#         body_df['comment_id'] = content_id.rsplit('-',1)[0]
-#
-#
-# corpus_df['group'].nunique()
-#
-#
-# corpus_df[corpus_df['group']==0]
+else:
+    # Test code for interactive debugging
+    docket_id = 'EPA-HQ-OPPT-2004-0111'
+
+    dir = Path(config.project_dir)/'test'/'text_extraction'
+    docket_dir = dir/'corpus'/docket_id
+    paragraphs_file = dir/'paragraphs'/f'{docket_id}.zip'
+    f = 'EPA-HQ-OPPT-2004-0111-0029-1.html'
+
+    with ZipFile(paragraphs_file, 'r', ZIP_DEFLATED) as paragraphs_zip:
+        for f in paragraphs_zip.namelist():
+            paragraphs_html = paragraphs_zip.read(f)
+
+            paragraphs_df = paragraphs_html_to_df(paragraphs_html)
+
+            body_df = paragraphs_df[paragraphs_df['label'] == 'body'][['text']].copy()
+
+            body_df['text'] = [re.sub(r'\s+',' ',s).strip() for s in body_df['text']]
+
+            df = body_df[body_df['text'].str.contains('clarify')]
+
+            if len(df):
+                print(f)
+                print(df['text'].values[0])

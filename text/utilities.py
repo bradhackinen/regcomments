@@ -33,7 +33,7 @@ def mean_log_likelihood(text):
         return 0
 
 
-def get_element_text(element):
+def get_element_text(element,add_p_newlines=True):
     '''
     Extract text while
         - Adding a space before and after internal tags
@@ -46,7 +46,7 @@ def get_element_text(element):
 
     text = ' '.join(s for s in (head,child,tail) if s)
 
-    if element.tag == 'p':
+    if element.tag == 'p' and add_p_newlines:
         # Ensure that paragraphs are separated by line breaks
         text = '\n'+text+'\n'
 
@@ -149,30 +149,9 @@ def paragraphs_html_to_df(html):
     paragraphs = []
     for page,page_div in enumerate(root.xpath('.//div')):
         for p in page_div.xpath('.//p'):
-            paragraphs.append((page,p.text))
+            paragraphs.append((page,p.get('class'),get_element_text(p).strip()))
 
-    paragraphs_df = pd.DataFrame(paragraphs,columns=['page','text'])
-    paragraphs_df['p'] = range(len(paragraphs))
-
-    paragraphs_df = paragraphs_df[['p','page','text']]
-
-    return paragraphs_df
-
-
-def paragraphs_html_to_df(html):
-    try:
-        html = html.decode('utf8')
-    except (UnicodeDecodeError,AttributeError):
-        pass
-
-    root = et.HTML(html)
-
-    paragraphs = []
-    for page,page_div in enumerate(root.xpath('.//div')):
-        for p in page_div.xpath('.//p'):
-            paragraphs.append((page,p.text,p.get('class')))
-
-    paragraphs_df = pd.DataFrame(paragraphs,columns=['page','text','label'])
+    paragraphs_df = pd.DataFrame(paragraphs,columns=['page','label','text'])
     paragraphs_df['p'] = range(len(paragraphs))
 
     paragraphs_df = paragraphs_df[['p','page','label','text']]

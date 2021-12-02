@@ -1,11 +1,12 @@
-"string","matches"
+"string","org_strings"
 "Daniel Consultants, Incorporated. - Comments","Daniel Consultants, Incorporated."
 "Comment submitted by Naomi Cortez, Environmental Engineer, Environmental, Health & Safety, El Paso Natural Gas Company (EPNG)  [A-94-04-IV-G-32]","El Paso Natural Gas Company (EPNG)"
 "Comment submitted by Kathleen A. Lipp, Chief Environmental Officer, Alliant Energy Corporate Services, Inc. on behalf of Interstate Life Power and Light Company (IPL) and Wisconsin Power and Light Company (WPL)","Alliant Energy Corporate Services
 Interstate Life Power and Light Company (IPL)
 Wisconsin Power and Light Company (WPL)"
 "Comment submitted by Karen St. John, Senior Director, Regulatory Affairs, BP America (BP), Inc","BP America (BP), Inc"
-"Comment from Certified Color Manufacturers Association (Bonner, Thompson, o'Connell & Gaynes)","Certified Color Manufacturers Association"
+"Comment from Certified Color Manufacturers Association (Bonner, Thompson, o'Connell & Gaynes)","Certified Color Manufacturers Association
+Bonner, Thompson, o'Connell & Gaynes"
 "Comment submitted Ronald Marr, Biodiesel Marketing, Minnesota Soybean Processors (MnSP) ","Minnesota Soybean Processors (MnSP)"
 "Lake Area Corn Processors, LLC (LACP)","Lake Area Corn Processors, LLC (LACP)"
 "Comment on FR Doc # 2016-21359 submitted by Planned Parenthood","Planned Parenthood"
@@ -125,7 +126,9 @@ Wisconsin Power and Light Company (WPL)"
 "Comment on FR Doc # 2013-08893",
 "Comment submitted by A. Samson",
 "Comment submitted by Alexander Pavlista, Ph.D., University of Nebraska","University of Nebraska"
-"Comment submitted by Caroline Choi, Executive Director for Environmental Services and Progress Energy on behalf of Utility Solid Waste Activities Group (USWAG) - Charlotte, NC","Utility Solid Waste Activities Group (USWAG)"
+"Comment submitted by Caroline Choi, Executive Director for Environmental Services and Progress Energy on behalf of Utility Solid Waste Activities Group (USWAG) - Charlotte, NC","Environmental Services
+Progress Energy
+Utility Solid Waste Activities Group (USWAG)"
 "Comment submitted by G. Chase",
 "Comment submitted by G. Chen",
 "Comment submitted by H & B Cheeseman",
@@ -303,7 +306,8 @@ House of Representatives"
 "Comment submitted by S. Schetgen",
 "Comment submitted by S. Textor",
 "Comment submitted by Terry Smith, Adams County Farm Bureau","Adams County Farm Bureau"
-"Comment submitted by Tosh Sagar, Associate Attorney, Earthjustice on behalf of Sierra Club et al.","Sierra Club"
+"Comment submitted by Tosh Sagar, Associate Attorney, Earthjustice on behalf of Sierra Club et al.","Earthjustice
+Sierra Club"
 "Comment submitted by V.  &  B. Ahronheim",
 "Comment supporting the proposed All Appropriate Inquiry (AAI) Rule, especially the performance based approach, submitted by Joseph G. Engels,  Principal, Sanborn, Head & Associates, Inc.","Sanborn, Head & Associates, Inc."
 "DENNIS R ROBINSON - Comment",
@@ -1254,7 +1258,8 @@ Respiratory Health"
 "PA--Campanella Eyecare Associates","Campanella Eyecare Associates"
 "member of the public and parent of disabled children",
 "CT-Braddock, Demetrios",
-"Comment submitted by Environmental Law and Justice Clinic, Golden Gate University School of Law on behalf of Bayview Hunters Point Community Advocates","Bayview Hunters Point Community Advocates"
+"Comment submitted by Environmental Law and Justice Clinic, Golden Gate University School of Law on behalf of Bayview Hunters Point Community Advocates","Environmental Law and Justice Clinic, Golden Gate University School of Law
+Bayview Hunters Point Community Advocates"
 "Comment Submitted by Brian Robertson, VP, Love Funding","Love Funding"
 "Comment Submitted by Kevin Sanada, National Coalition for Asian Pacific American Community Development","National Coalition for Asian Pacific American Community Development"
 "Form Letter Comment from Friends of the Earth [multiple signatures=20133]","Friends of the Earth"
@@ -1342,7 +1347,7 @@ LA"
 "The American Council of Engineering Companies","The American Council of Engineering Companies"
 "Consumers Union","Consumers Union"
 "State of Washington - Department of Fish and Wildlife","Department of Fish and Wildlife"
-"Comment submitted by Brent McPherson, President, McPherson Systems 
+"Comment submitted by Brent McPherson, President, McPherson Systems
 
 
 
@@ -1464,7 +1469,7 @@ FMA"
 "Jeff Stingley--Good Samaritan Society","Good Samaritan Society"
 "Dufford, Waldeck, Milburn and Krohn",
 "Comment from Japan Business Machine and Information System Industries Association (JBMIA)","Japan Business Machine and Information System Industries Association (JBMIA)"
-"Comment, by The Coastal Corporation (Coastal), regarding the proposed TSCA Inventory Update 
+"Comment, by The Coastal Corporation (Coastal), regarding the proposed TSCA Inventory Update
 
 
 
@@ -1479,7 +1484,7 @@ FMA"
 
 
 
-Rule 
+Rule
 
 
 
@@ -1601,7 +1606,7 @@ RCRA Corrective Action Project (RCAP)"
 "Comment referring to ""The haze that cloaks our most treasured natural areas undermines our ability, and the ability of future generations, to fully enjoy these areas,"" submitted by Stephen M. Oppermann, Coalition of Concerned National Park Service Retirees ","Coalition of Concerned National Park Service Retirees"
 "Planned Parenthood Federation of America-DC","Planned Parenthood Federation of America"
 "MaineHealth","MaineHealth"
-"Embry-Riddle Aeronautical University Flight Training Department","Riddle Aeronautical University Flight Training Department"
+"Embry-Riddle Aeronautical University Flight Training Department","Riddle Aeronautical University"
 "Comment from Jason Bacharach","Jason Bacharach"
 "Baldwin, Carol--NH",
 "Ohio General Assembly","Ohio General Assembly"
@@ -1651,7 +1656,7 @@ Diocese of Charlotte"
 "FLORIDA",
 "Community Bank & Trust - Neosho, MO","Community Bank & Trust"
 "Voting U.S. citizens",
-"A Physiologically Based Pharmacokinetic/Pharmacodynamic Model for Chlorpyrifos 
+"A Physiologically Based Pharmacokinetic/Pharmacodynamic Model for Chlorpyrifos
 
 
 
@@ -1671,7 +1676,7 @@ Utilizing Neonatal Rats as Surrogate Children",
 "Food Research and Action Center","Food Research and Action Center"
 "FERGUSON VERNICE",
 "Public Comments- Explosives- Paper Submissions(Fax and Mail)",
-"University Hospitals, Division of Hematology & Oncology, Dr. de Lima, Marcos--OH","University Hospitals"
+"Holcomb, Frederic--IMPACT (urol)","University Hospitals"
 "Karma Surfing","Karma Surfing"
 "Certified Humane","Certified Humane"
 "Part 61 Working Group of Low-Level Radioactive Waste Forum, Inc.","Low-Level Radioactive Waste Forum, Inc."
@@ -1695,7 +1700,8 @@ TDEM"
 "RITTER CINDY A",
 "Comment submitted by Russell V. Randle, Counsel, Atlas Copco","Atlas Copco"
 "James Northrup",
-"Comment submitted by Glen H. Spain, Northwest Regional Director, Pacific Coast Federation of Fishermen's Associations (PCFFA) and on behalf of Institute for Fisheries Resources (IFR)","Institute for Fisheries Resources (IFR)"
+"Comment submitted by Glen H. Spain, Northwest Regional Director, Pacific Coast Federation of Fishermen's Associations (PCFFA) and on behalf of Institute for Fisheries Resources (IFR)","Pacific Coast Federation of Fishermen's Associations (PCFFA)
+Institute for Fisheries Resources (IFR)"
 "Catholic Mother",
 "B & B Farms","B & B Farms"
 "USDA/NRCS East National Technology Support Center","USDA
@@ -2364,7 +2370,8 @@ FWB Tea Party)"
 "Comment submitted by M. and K. Veasey",
 "Stone Soup Fresno","Stone Soup Fresno"
 "Comment submitted by J. Morris",
-"Comment submitted by Mark C. Furse, Rosenberg & Liebentritt, P.C. on behalf of Plastofilm Industries, Inc. [A-94-52-II-D-509]","Plastofilm Industries, Inc."
+"Comment submitted by Mark C. Furse, Rosenberg & Liebentritt, P.C. on behalf of Plastofilm Industries, Inc. [A-94-52-II-D-509]","Rosenberg & Liebentritt, P.C.
+Plastofilm Industries, Inc."
 "Planned Parenthood Mass Mailing, pam, elness - FL","Planned Parenthood"
 "NANA Development Corporation","NANA Development Corporation"
 "Wisconsin State Senate","Wisconsin State Senate"
@@ -2431,7 +2438,8 @@ FWB Tea Party)"
 "Comment submitted by B. Arrindell, Director, Damascus Citizens for Sustainability (DCS) Part 51 of 55","Director, Damascus Citizens for Sustainability (DCS)"
 "WARGE SHARON",
 "Comment submitted by H. Lahr",
-"Comment submitted by Sheryl Watkins, Senior Project Manager, URS Corporation on behalf of International Paper (IP)","International Paper (IP)"
+"Comment submitted by Sheryl Watkins, Senior Project Manager, URS Corporation on behalf of International Paper (IP)","URS Corporation
+International Paper (IP)"
 "Planned Parenthood Mass Mailing, Christine, Shaffer - PA","Planned Parenthood"
 "Therapeutic Resources, Inc. - Comment","Therapeutic Resources, Inc."
 "Comment from Lauzaud Guie",
@@ -2525,7 +2533,8 @@ FWB Tea Party)"
 "USG","USG"
 "Comment from Fagron, Inc Silver Nitrate","Fagron, Inc"
 "Comment submitted by Nick Bowdish, President,  N. Bowdish Company","N. Bowdish Company"
-"Comment submitted by David A. Buff, Principle Engineer, Golder Associates Inc (Golder) on behalf of the Florida Sugar Industry (FSI)","Florida Sugar Industry (FSI)"
+"Comment submitted by David A. Buff, Principle Engineer, Golder Associates Inc (Golder) on behalf of the Florida Sugar Industry (FSI)","Golder Associates Inc (Golder)
+Florida Sugar Industry (FSI)"
 "Montana Head Start Association","Montana Head Start Association"
 "Comment submitted by M. Lockkhart",
 "Comment Submitted by Mike Frederick",
@@ -2987,7 +2996,8 @@ Senate District 29"
 "Comment Submitted by Vijay Kulkarni",
 "TRINITY MOTHER FRANCES HEALTH SYSTEM","TRINITY MOTHER FRANCES HEALTH SYSTEM"
 "American Academy of Pediatrics","American Academy of Pediatrics"
-"Comment submitted by Eric L. Hiser and Meagan L. Schlichtman, Jorden, Bischoff & Hiser, PLC on behalf of Nucor Corporation","Nucor Corporation"
+"Comment submitted by Eric L. Hiser and Meagan L. Schlichtman, Jorden, Bischoff & Hiser, PLC on behalf of Nucor Corporation","Jorden, Bischoff & Hiser, PLC
+Nucor Corporation"
 "Comment submitted by D. Watson",
 "Comment from Mark Weaver",
 "Regulations.gov",
@@ -3102,7 +3112,8 @@ Natural Resources Defense Council"
 "Unknown Commenter",
 "Comment submitted by T. Imholt",
 "Whole Foods - Comment ","Whole Foods"
-"Comment submitted by Lucinda Minton Langworthy and Aaron M. Flynn, Hunton & Williams LLP, on behalf of Utility Air Regulatory Group (UARG)","Utility Air Regulatory Group (UARG)"
+"Comment submitted by Lucinda Minton Langworthy and Aaron M. Flynn, Hunton & Williams LLP, on behalf of Utility Air Regulatory Group (UARG)","Hunton & Williams LLP
+Utility Air Regulatory Group (UARG)"
 "ASC PPG Wing Director USUA Member No. A7402 USHGA Member #39427",
 "Comment Submitted by Rogan Kumar",
 "Comment submitted by Rachael Paschal Osborn, Interim Executive Director, Center for Environmental Law & Policy (CELP)","Center for Environmental Law & Policy (CELP)"
@@ -3126,7 +3137,8 @@ Natural Resources Defense Council"
 "Kathleen Van Havere-CT",
 "Comment submitted by M. Towns",
 "Planned  Parenthood Federation of America","Planned  Parenthood Federation of America"
-"Comment submitted by Raymond L. Evans, Director, Environmental, First Energy, on behalf of Pennsylvania Power Company","Pennsylvania Power Company"
+"Comment submitted by Raymond L. Evans, Director, Environmental, First Energy, on behalf of Pennsylvania Power Company","First Energy
+Pennsylvania Power Company"
 "Comment Submitted by Corinne Traylor",
 "Comment submitted by A. Pierce",
 "ann alston",
@@ -3285,7 +3297,8 @@ Edsal Manufacturing Co., Inc."
 "Wyoming Mining Association","Wyoming Mining Association"
 "parent; client of HIRRS in Rockville MD",
 "Comment submitted by A. Spencer",
-"Comment submitted by David S. Baron, Attorney, Earthjustice on behalf of Natural Resources Defense Council","Natural Resources Defense Council"
+"Comment submitted by David S. Baron, Attorney, Earthjustice on behalf of Natural Resources Defense Council","Earthjustice
+Natural Resources Defense Council"
 "Comment submitted by A. Covington",
 "RAY A THIELENHOUSE - Comment",
 "Comment submitted by L. Jackson",
@@ -3332,7 +3345,7 @@ Edsal Manufacturing Co., Inc."
 "American Academy of Dermatology--PE (survey); CODING (consults); MISVALUED; MIPPA 131, 132; SGR","American Academy of Dermatology"
 "Transcript of meeting held at LANA'I HIGH & ELEMENTARY SCHOOL",
 "Comment submitted by M. Willett",
-"Response to 62 FR 63812, December 2, 1997, Oil Pollution Prevention; 
+"Response to 62 FR 63812, December 2, 1997, Oil Pollution Prevention;
 
 
 
@@ -3415,7 +3428,8 @@ Vanderbilt Kennedy Center UCEDD"
 "Institute of Transportation Studies, University of California","Institute of Transportation Studies
 University of California"
 "SeaRiver S/R North Slope","SeaRiver"
-"TX109.17 Comments from the University of Texas School of Law, Community Development Clinic & Environmental Clinic, on behalf of Air Alliance Houston, Citizens for Environmental Justice, Texas Environmental Justice Advocacy Services, Public Citizen, and Environmental Integrity Project. 204 pages 10.8 MB t2c","Air Alliance Houston
+"TX109.17 Comments from the University of Texas School of Law, Community Development Clinic & Environmental Clinic, on behalf of Air Alliance Houston, Citizens for Environmental Justice, Texas Environmental Justice Advocacy Services, Public Citizen, and Environmental Integrity Project. 204 pages 10.8 MB t2c","Texas School of Law, Community Development Clinic & Environmental Clinic
+Air Alliance Houston
 Citizens for Environmental Justice
 Texas Environmental Justice Advocacy Services
 Environmental Integrity Project"
@@ -3514,7 +3528,7 @@ highly cost-effective emissions controls"" submitted by Rae E. Cronmiller, Envir
 "Troon Management","Troon Management"
 "Comment Submitted by Raviteja  Sankati",
 "Comment Submitted by Leah Bluestone",
-"COMMENTS IN RESPONSE TO THE NOVEMBER 28, 2000 FEDERAL REGISTER: 
+"COMMENTS IN RESPONSE TO THE NOVEMBER 28, 2000 FEDERAL REGISTER:
 
 
 
@@ -3522,7 +3536,7 @@ highly cost-effective emissions controls"" submitted by Rae E. Cronmiller, Envir
 
 
 
-REQUIREMENTS FOR ZINC FERTILIZERS MADE FROM RECYCLED HAZARDOUS 
+REQUIREMENTS FOR ZINC FERTILIZERS MADE FROM RECYCLED HAZARDOUS
 
 
 
@@ -3725,7 +3739,8 @@ Mayflower Transit, LLC"
 "144 - McKenzie Electric Cooperative","McKenzie Electric Cooperative"
 "Comment submitted by E. Wallace",
 "COMMENTS IN RESPONSE TO THE AUGUST 14, 1996 FR: HAZARDOUS WASTE MANAGEMENT SYSTEM; IDENTIFICATION AND LISTING OF HAZARDOUS WASTE; SOLVENTS; CERCLA HAZARDOUS SUBSTANCE DESIGNATION AND REPORTABLE QUANTITIES; PROPOSED RULE",
-"Comment submitted by James D. Elliott, Spilman Thomas & Battle, PLLC on behalf of Charlie Burd, Executive Director, Independent Oil and Gas Association of West Virginia, Inc. (IOGA)","Independent Oil and Gas Association of West Virginia, Inc. (IOGA)"
+"Comment submitted by James D. Elliott, Spilman Thomas & Battle, PLLC on behalf of Charlie Burd, Executive Director, Independent Oil and Gas Association of West Virginia, Inc. (IOGA)","Spilman Thomas & Battle, PLLC
+Independent Oil and Gas Association of West Virginia, Inc. (IOGA)"
 "USDA","USDA"
 "Comment submitted by T. Giesy",
 "comment on Bio Assistance","Bio Assistance"
@@ -4257,7 +4272,8 @@ NHTSA"
 "Comment from Ellis Thomas",
 "Rolling Hills Kennel","Rolling Hills Kennel"
 "Comment submitted by D. Buchwalder",
-"Comment submitted by Colin O'Brien, Staff Attorney, Natural Resources Defense Council (NRDC), on behalf of the Environmental Integrity Project, GHASP Mothers for Clean Air, and Industry Professionals for Clean Air (IPCA)","Environmental Integrity Project
+"Comment submitted by Colin O'Brien, Staff Attorney, Natural Resources Defense Council (NRDC), on behalf of the Environmental Integrity Project, GHASP Mothers for Clean Air, and Industry Professionals for Clean Air (IPCA)","Natural Resources Defense Council (NRDC)
+Environmental Integrity Project
 GHASP Mothers for Clean Air
 Industry Professionals for Clean Air (IPCA)"
 "Remington College","Remington College"
@@ -4323,7 +4339,7 @@ Industry Professionals for Clean Air (IPCA)"
 "Comment from Kathy L",
 "Animal Owner",
 "Comment submitted by L. S. Murphy",
-"Comment expressing concern that ""the Congressional mandate for comparison of fair 
+"Comment expressing concern that ""the Congressional mandate for comparison of fair
 
 
 
@@ -4543,7 +4559,8 @@ Decision Document for Comment","U.S. Apple Association"
 "Comment submitted by R. Nystrom",
 "Comment from Sherra Franklin",
 "teacher",
-"Comment submitted by Deborah E. Jennings, Piper Rudnick on behalf of AES Corporation","AES Corporation"
+"Comment submitted by Deborah E. Jennings, Piper Rudnick on behalf of AES Corporation","Piper Rudnick
+AES Corporation"
 "Comment entitled ""Attention Docket ID No. OW-2003-0068; Water Quality Standards for Oregon; Proposed Rule"" submitted by Donald C. Wade, Tennessee Valley Authority.","Tennessee Valley Authority"
 "CFI","CFI"
 "Comment on FR Doc # 2016-09439",
@@ -4613,7 +4630,7 @@ Decision Document for Comment","U.S. Apple Association"
 "Comment submitted by S. Lehr",
 "Tamara Hiatt",
 "Comment submitted by M. Nickell",
-"Comment submitted by Jurgen H. Kleinau, Marketing Manager, 
+"Comment submitted by Jurgen H. Kleinau, Marketing Manager,
 
 
 
@@ -4724,7 +4741,8 @@ Keeler/Dorr-Oliver Boiler Company  [A-86-02-II-D-3]","Keeler/Dorr-Oliver Boiler 
 "Robert A. Reither - Comment(s)",
 "Comment Submitted by Rockaway Ian Wolf",
 "Comment focusing on ""support of union rights for Federal workers"" submitted by Representative Rush Holt",
-"Comment submitted by John L. Wittenborn, Counsel, Kelley Drye Collier Shannon, LLP on behalf of the Steel Manufacturers Association (SMA) and The Specialty Steel Industry of North America (SSINA)","Steel Manufacturers Association (SMA)
+"Comment submitted by John L. Wittenborn, Counsel, Kelley Drye Collier Shannon, LLP on behalf of the Steel Manufacturers Association (SMA) and The Specialty Steel Industry of North America (SSINA)","Kelley Drye Collier Shannon, LLP
+Steel Manufacturers Association (SMA)
 Specialty Steel Industry of North America (SSINA)"
 "Comment Submitted by Irma Ventura",
 "Concrete Materials, Inc. - Comments","Concrete Materials, Inc."
@@ -4784,7 +4802,7 @@ Communications Information Sharing and Analysis Center (Comm-ISAC)"
 "EAA, AOPA","EAA
 AOPA"
 "Comment submitted by Edward T. Schafer, Chairman, Interstate Oil and Gas Compact Commission, State of North Dakota [A-91-73-IV-G-21]","State of North Dakota"
-"Comments to the SAP Concerning Non-Target Organism Testing and Risk Assessment for 
+"Comments to the SAP Concerning Non-Target Organism Testing and Risk Assessment for
 
 
 
@@ -4927,7 +4945,8 @@ Indiana Kentucky Electric Corporation (IKEC)"
 "Comment submitted by S. Carpenter",
 "Anthony Berni--MO",
 "Comment submitted by L. Weaver",
-"Comment submitted by Casy Weissman-Vermeulen, Policy and Program Coordinator, Physicians for Social Responsibility, on behalf of the American Heart Association, American Lung Association, American Nurses Association, et al.","American Heart Association
+"Comment submitted by Casy Weissman-Vermeulen, Policy and Program Coordinator, Physicians for Social Responsibility, on behalf of the American Heart Association, American Lung Association, American Nurses Association, et al.","Physicians for Social Responsibility
+American Heart Association
 American Lung Association
 American Nurses Association"
 "CA - James and Cynthia Nelson",
@@ -5058,7 +5077,8 @@ Berry Hill Farms, Inc."
 "Comment from Tod Bartholomew",
 "JOHN J UTTKE - Comment",
 "Bourbon Street Restaurant","Bourbon Street Restaurant"
-"Comment submitted by Henry V. Nickel, Counsel, Hunton & Williams LLP on behalf of the Utility Air Regulatory Group (UARG)","Utility Air Regulatory Group (UARG)"
+"Comment submitted by Henry V. Nickel, Counsel, Hunton & Williams LLP on behalf of the Utility Air Regulatory Group (UARG)","Hunton & Williams LLP
+Utility Air Regulatory Group (UARG)"
 "Comment submitted by L. Bishop",
 "Comment Submitted by Steven Quinn",
 "Luca DeVecchi - Comment",
@@ -5119,7 +5139,7 @@ Montana Policy Institute"
 "Access Title","Access Title"
 "Vedic Sun Holdings","Vedic Sun Holdings"
 "Comment submitted by Chris Korleski, Director, Ohio EPA","Ohio EPA"
-"Additional comments by Bethlhem Steel Corporation - 
+"Additional comments by Bethlhem Steel Corporation -
 
 
 
@@ -5316,7 +5336,8 @@ SIFMA"
 "MonsantoStop!","MonsantoStop!"
 "Citizen at large",
 "SAFE-BIDCO","SAFE-BIDCO"
-"Comment submitted by Erin Bartlett, Attorney, Van Ness Feldman, LLP on behalf of Lonnie N. Carter, President and CEO, Santee Cooper, The Large Public Power Council (LPPC)","Large Public Power Council (LPPC)"
+"Comment submitted by Erin Bartlett, Attorney, Van Ness Feldman, LLP on behalf of Lonnie N. Carter, President and CEO, Santee Cooper, The Large Public Power Council (LPPC)","Van Ness Feldman, LLP
+Large Public Power Council (LPPC)"
 "Comment from Heather Dungey",
 "CAR 2 CAR communication Consortium","CAR 2 CAR communication Consortium"
 "GOA","GOA"
@@ -5340,7 +5361,8 @@ SIFMA"
 "Govs Interst Council.2007 res","Govs Interst Council"
 "Heating, Airconditioning & Refrigeration Distributors International (HARDI)","Airconditioning & Refrigeration Distributors International (HARDI)"
 "old dominion","old dominion"
-"Comment submitted by Terry F. Quill, Quill Law Group, LLC on behalf of Velsicol Chemical, LLC","Velsicol Chemical, LLC"
+"Comment submitted by Terry F. Quill, Quill Law Group, LLC on behalf of Velsicol Chemical, LLC","Quill Law Group, LLC
+Velsicol Chemical, LLC"
 "NRA Member/ Concerned Taxpayer","NRA"
 "Lumberman's Wholesale Distributors, Inc.","Lumberman's Wholesale Distributors, Inc."
 "Broward Hadassah Nurses Council","Broward Hadassah Nurses Council"
@@ -5473,14 +5495,14 @@ Executive Vice-President, New Mexico Farm & Livestock Bureau
 "Colette Giardella",
 "Comment submitted by Frank Pratt, District 8, State Representative, House of Representatives, Arizona","House of Representatives, Arizona"
 "Roger Nerhus - Comments",
-"Petition to EPA by the Aluminum Association Pursuant to Section 313(e) of Title III of the Superfund 
+"Petition to EPA by the Aluminum Association Pursuant to Section 313(e) of Title III of the Superfund
 
 
 
 
 
 
-Amendments and Reauthorization Act (SARA) of 1986, to Remove Aluminum Oxide from the List of 
+Amendments and Reauthorization Act (SARA) of 1986, to Remove Aluminum Oxide from the List of
 
 
 
@@ -5985,7 +6007,7 @@ International Dairy Foods Association (IDFA)"
 "Heliphoto","Heliphoto"
 "Comment submitted by Ronald Loe, President, Wood Castle","Wood Castle"
 "a citizen for LIFE",
-"Response to 61 FR 30575, June 17, 1996, Proposed Listing of Tex-Tin Corporation, Texas 
+"Response to 61 FR 30575, June 17, 1996, Proposed Listing of Tex-Tin Corporation, Texas
 
 
 
@@ -5999,7 +6021,8 @@ City, TX.",
 "GRAY IRVIN",
 "Rotroff, John--MIPPA 144 (CR)",
 "NUMBER NOT USED - Comment",
-"Comment submitted by Roger J. Marzulla, Attorney at Law, Akin, Gump, Strauss, Hauer & Feld, L.L.P. on behalf of PSI Energy [A-92-15-IV-D-157]","PSI Energy"
+"Comment submitted by Roger J. Marzulla, Attorney at Law, Akin, Gump, Strauss, Hauer & Feld, L.L.P. on behalf of PSI Energy [A-92-15-IV-D-157]","Akin, Gump, Strauss, Hauer & Feld, L.L.P.
+PSI Energy"
 "Comment Submitted by Peter Harvey, The Fair Housing Partnership of Greater Pittsburgh","Fair Housing Partnership of Greater Pittsburgh"
 "ATTN.",
 "Transport Workers Union of America, AFL-CIO","Transport Workers Union of America
@@ -6161,7 +6184,8 @@ American Council for an Energy Efficient Economy (ACEEE)"
 "Comment Submitted by Craig McMahon",
 "Comment submitted by T.  Leavenworth",
 "Leigh Smith - Email Comment",
-"Comment submitted by James G. Votaw, Partner, Keller and Heckman, LLP on behalf of Nanoscale Materials Reporting Coalition","Nanoscale Materials Reporting Coalition"
+"Comment submitted by James G. Votaw, Partner, Keller and Heckman, LLP on behalf of Nanoscale Materials Reporting Coalition","Keller and Heckman, LLP
+Nanoscale Materials Reporting Coalition"
 "Comment submitted by C. Sue Van Lier, et al., Stapleton-Spence Packing Co.[A-92-13-IV-D-443]","Stapleton-Spence Packing Co."
 "Comment submitted by E. Hans",
 "Comment submitted by A. Marquez",
@@ -6351,7 +6375,9 @@ Air Line Pilots Association"
 "Office of Temporary &amp; Disability Assistance - Comment","Office of Temporary &amp"
 "Stephan Gilbert Newman - Comment",
 "american citicine","american citicine"
-"Comment submitted by  Bruce Walter, P.E., GDS Associates, Inc.; and  Patrick Burchette,  Holland & Knight, LLP on behalf of East Texas Electric Cooperative, Inc. (ETEC)","East Texas Electric Cooperative, Inc. (ETEC)"
+"Comment submitted by  Bruce Walter, P.E., GDS Associates, Inc.; and  Patrick Burchette,  Holland & Knight, LLP on behalf of East Texas Electric Cooperative, Inc. (ETEC)","GDS Associates, Inc.
+Holland & Knight, LLP
+East Texas Electric Cooperative, Inc. (ETEC)"
 "Comment submitted by Albert Lin, Litigation Assistant, Earthjustice on behalf of The Sierra Club et al.","Sierra Club"
 "Comment submitted by Jacob J. Vukich, Manager, US Registration and Regulatory Affairs, DuPont Crop Protection on behalf of Ad-Hoc SU Workgroup","Ad-Hoc SU Workgroup"
 "Indiana University, Center for Law Ethics and Applied Research in Health Information (CLEAR)","Indiana University
@@ -6398,7 +6424,8 @@ Jefferson Health System"
 "Julie Prom",
 "SPORTSMAN",
 "Dow",
-"Comment submitted by Annette Bloomberg, Federal Regulatory Manager, Bayer Environmental Science, on behalf of Brian Schrag, Forester, Roseburg","Roseburg"
+"Comment submitted by Annette Bloomberg, Federal Regulatory Manager, Bayer Environmental Science, on behalf of Brian Schrag, Forester, Roseburg","Bayer Environmental Science
+Roseburg"
 "Fidelity","Fidelity"
 "Comment from Eli Lilly and Company (Lilly)","Eli Lilly and Company (Lilly)"
 "COMMENTS IN RESPONSE TO THE JUNE 23, 1997 FEDERAL REGISTER: NOTICE OF AVAILABILITY OF WASTE MINIMIZATION SOFTWARE AND DOCUMENTS",
@@ -6685,13 +6712,14 @@ Technology and Manufacturing Association (TMA)"
 "Comment from Mike Clifford",
 "Energy Producing States Coalition","Energy Producing States Coalition"
 "Cargo Transporters, Inc. (Claremont, NC)","Cargo Transporters, Inc."
-"(2 of 2: V. Stamper Reports and Exhibits) Comments and Exhibits submitted by Earth Justice on behalf of ""Conservations Organizations"": National Parks Conservations Association, Sierra Club, Grand Canyon Trust and National Resources Defense Council: Victoria R. Stamper, December 30, 2013","National Parks Conservations Association
+"(2 of 2: V. Stamper Reports and Exhibits) Comments and Exhibits submitted by Earth Justice on behalf of ""Conservations Organizations"": National Parks Conservations Association, Sierra Club, Grand Canyon Trust and National Resources Defense Council: Victoria R. Stamper, December 30, 2013","Earth Justice
+National Parks Conservations Association
 Sierra Club
 Grand Canyon Trust
 National Resources Defense Council"
 "Comment focusing on  ""The use of quantitative risk assessment"" submitted by Tony Tweedale, Montana Coalition for Health, Environmental & Economic Rights (Montana-CHEER)","Montana Coalition for Health, Environmental & Economic Rights (Montana-CHEER)"
 "Joseph Nowosielski",
-"San Joaquin Valley Air Pollution Control District Comment 
+"San Joaquin Valley Air Pollution Control District Comment
 
 
 
@@ -7048,7 +7076,7 @@ OST"
 "Comment submitted by S. Lilly",
 "1210-ZA25-03573",
 "Comment from John Lane",
-"Comments from Bayer CropScience Re: Letter to (OPP) , (OPPT) and (OSCP) Stakeholders                 
+"Comments from Bayer CropScience Re: Letter to (OPP) , (OPPT) and (OSCP) Stakeholders
 
 
 
@@ -7058,7 +7086,8 @@ from Stephen L. Johnson, AA, OPPTS ","Bayer CropScience"
 "Friends of Alaska National Wildlife Refuges and The Wilderness Society","Friends of Alaska National Wildlife Refuges
 The Wilderness Society"
 "GlaxoSmithKline (GSK) - Comment","GlaxoSmithKline (GSK)"
-"Comment submitted by Mark H. Allison, Attorney, Dover Dixon Horne PLLC on behalf of Nucor Steel - Arkansas et al.","Nucor Steel"
+"Comment submitted by Mark H. Allison, Attorney, Dover Dixon Horne PLLC on behalf of Nucor Steel - Arkansas et al.","Dover Dixon Horne PLLC
+Nucor Steel"
 "Environmental",
 "MSA Environmental Review Procedures",
 "Comment submitted by Evelyn Yowell, J. J. Swartz Co. of Bloomington-Normal","J. J. Swartz Co."
@@ -7069,7 +7098,8 @@ The Wilderness Society"
 "Hadassah, Greensboro NC",
 "ASSOCIATED IND OF MISSOURI","ASSOCIATED IND OF MISSOURI"
 "Ingersoll Rand","Ingersoll Rand"
-"Comment subnmitted by David A. Blair, Monitoring Technologies Corporation (on behalf of Photovac) [A-90-19-IV-D-19]","Photovac"
+"Comment subnmitted by David A. Blair, Monitoring Technologies Corporation (on behalf of Photovac) [A-90-19-IV-D-19]","Monitoring Technologies Corporation
+Photovac"
 "Performance Fibers","Performance Fibers"
 "Comment from Maricopa Association of Governments (MAG) on EPA-R09-OAR-2013-0762-0001","Maricopa Association of Governments (MAG)"
 "The Mercatus Center at George Mason University","The Mercatus Center at George Mason University"
@@ -7089,7 +7119,8 @@ Marine Propulsion Technology, Inc."
 "new Covenant Presbyterian Church Abingdon MD.21009-3035","new Covenant Presbyterian Church"
 "Comment from Julia Petrovitch",
 "U.S. Rep. Frank A. LoBiondo","U.S. Rep."
-"Comment submitted by Jean-Cyril Walker, Keller and Heckman LLP on behalf of The Vinyl Institute, Inc. (VI)","Vinyl Institute, Inc. (VI)"
+"Comment submitted by Jean-Cyril Walker, Keller and Heckman LLP on behalf of The Vinyl Institute, Inc. (VI)","Keller and Heckman LLP
+Vinyl Institute, Inc. (VI)"
 "Harry Duane Nesje - Comment",
 "Defiance County - Office of County Engineer","Office of County Engineer"
 "taxpayer",
@@ -7118,7 +7149,7 @@ National Rural Electric Cooperative Association (NRECA)"
 "GAINES MARK",
 "suny new paltz","suny new paltz"
 "Comment Submitted by Karen Zarinsky, REIA","REIA"
-"Response to 66 FR 365, January 3, 2001, Draft Guidance For National Hazardous Waste 
+"Response to 66 FR 365, January 3, 2001, Draft Guidance For National Hazardous Waste
 
 
 
@@ -7349,7 +7380,7 @@ Aerospace Industries Association (AIA)","Director of Environmental Policy
 Aerospace Industries Association (AIA)"
 "Edward S. Gault - Berlin, Massachusetts",
 "KPMG LLP","KPMG LLP"
-"Comment submitted by Ann Farner, Lion Oil Company, et al. 
+"Comment submitted by Ann Farner, Lion Oil Company, et al.
 
 
 
@@ -7664,7 +7695,7 @@ OTHER"
 "gintaras gircys - Comment",
 "Avanti Hospitals--CA","Avanti Hospitals"
 "Colorado",
-"Comment referring to U.S. citizens expressing the right to expect termination and protection from USEPA of methlyl bromide at the end of this year submitted by Frank and Carol Nelson 
+"Comment referring to U.S. citizens expressing the right to expect termination and protection from USEPA of methlyl bromide at the end of this year submitted by Frank and Carol Nelson
 
 
 
@@ -7868,7 +7899,8 @@ Energy Management Corporation"
 "NJ-- SHEETZ, RACHAEL RRT, CPFT","RRT
 CPFT"
 "Richard D. Jacobs III",
-"Comment submitted by Frank J. Diertl, General Manager, Engineering Services, Mercedes-Benz USA, LLC on behalf of Daimler, AG ","Daimler, AG"
+"Comment submitted by Frank J. Diertl, General Manager, Engineering Services, Mercedes-Benz USA, LLC on behalf of Daimler, AG ","Mercedes-Benz USA, LLC
+Daimler, AG"
 "Heraldo Farrington - Email Comment",
 "Comment from Another Statistic",
 "Jim Hentrich Sr. - Comment",
@@ -7969,7 +8001,8 @@ Christmas Flying Service"
 "Susan Parker Leigh - Comment",
 "Comment submitted by Mayor George Welo, City of South Euclid, Ohio","City of South Euclid, Ohio"
 "Vancity","Vancity"
-"Comment submitted Michael S. Balster, Associate, Environmental and Energy Group, Paul Hastings LLP on behalf of Jimmy L. Gutierrez, City Attorney, The City of Rialto, California","City of Rialto, California"
+"Comment submitted Michael S. Balster, Associate, Environmental and Energy Group, Paul Hastings LLP on behalf of Jimmy L. Gutierrez, City Attorney, The City of Rialto, California","Paul Hastings LLP
+City of Rialto, California"
 "Tom's Service - Comment(s)",
 "Illinois State Police - Comments","Illinois State Police"
 "ata airlines","ata airlines"
@@ -8000,7 +8033,8 @@ Christmas Flying Service"
 "Comment from Learning Rights Law Center","Learning Rights Law Center"
 "Comment from Sarah Haske, WIC","WIC"
 "Re/Max Anchor Realty","Re/Max Anchor Realty"
-"Comment submitted by Richard H. Counihan, Vice President, Government Affairs, EnerNOC Inc. on behalf of EnergyConnect, Inc. et al.","EnergyConnect, Inc."
+"Comment submitted by Richard H. Counihan, Vice President, Government Affairs, EnerNOC Inc. on behalf of EnergyConnect, Inc. et al.","EnerNOC Inc.
+EnergyConnect, Inc."
 "CTL (Collaborative for Teaching and Learning)","CTL (Collaborative for Teaching and Learning)"
 "my own",
 "Harv & Nancy Wells - Comments",
@@ -8019,7 +8053,18 @@ Christmas Flying Service"
 "Comment submitted by J. DeCamp",
 "David King",
 "THE DOW CHEMICAL COMPANY REQUEST FOR AN EXTENSION OF THE COMPLIANCE DATES LISTED IN THE OIL POLLUTION PREVENTION AND RESPONSE; NON-TRANSPORTATION-RELATED ONSHORE AND OFFSHORE FACILITIES- FINAL RULE [FEDERAL REGISTER, VOL. 67, NO. 137, WEDNESDAY, JULY 17, ","THE DOW CHEMICAL COMPANY"
-"Comment submitted by Andrew G. Frank, Assistant Attonrey General on behalf of the Attorneys General of New York, California, Connecticut, Illionois, Iowa, Maryland, Massachusetts, New Hampshire, New Jersey, New Mexico, Vermont and Wisconsin on the Toxics Release Inventory Burden Reduction Proposed Rule","Attorneys General of New York, California, Connecticut, Illionois, Iowa, Maryland, Massachusetts, New Hampshire, New Jersey, New Mexico, Vermont and Wisconsin"
+"Comment submitted by Andrew G. Frank, Assistant Attonrey General on behalf of the Attorneys General of New York, California, Connecticut, Illionois, Iowa, Maryland, Massachusetts, New Hampshire, New Jersey, New Mexico, Vermont and Wisconsin on the Toxics Release Inventory Burden Reduction Proposed Rule","New York
+California
+Connecticut
+Illionois
+Iowa
+Maryland
+Massachusetts
+New Hampshire
+New Jersey
+New Mexico
+Vermont
+Wisconsin"
 "3-141-M: WERE TAKING THE STICK OUT OF NEEDLESTICK. WE PROVIDE AN EXTRA DOSE OF SAFETY WITH SECURE",
 "U.S. Chamber of Commerce and the Association of American Chambers of Commerce in Latin America","U.S. Chamber of Commerce
 Association of American Chambers of Commerce in Latin America"
@@ -8040,7 +8085,8 @@ Rubber Manufacturers Association"
 "House of Representatives, State of South Carolina","House of Representatives, State of South Carolina"
 "PEACE-Protecting Earth & Animals with Compassion and Education","PEACE
 Protecting Earth & Animals with Compassion and Education"
-"Comment submitted by Eric Guelker, Director, Environmental Planning, Alliant Energy Corporate Services, Inc. on behalf of Interstate Power and Light Company (IPL) and Wisconsin Power and Light Company (WPL), Alliant Energy Corp.","Interstate Power and Light Company (IPL)
+"Comment submitted by Eric Guelker, Director, Environmental Planning, Alliant Energy Corporate Services, Inc. on behalf of Interstate Power and Light Company (IPL) and Wisconsin Power and Light Company (WPL), Alliant Energy Corp.","Alliant Energy Corporate Services, Inc.
+Interstate Power and Light Company (IPL)
 Wisconsin Power and Light Company (WPL)
 Alliant Energy Corp."
 "63 FW RIN 3206-AM34 Excepted Service Career and Career-Conditional Employment and Pathways Programs",
@@ -8057,7 +8103,8 @@ Alliant Energy Corp."
 "United Technologies Corporation Climate Controls & Security (UTC CCS) - Carrier Corporation","United Technologies Corporation
 Carrier Corporation"
 "Ohio House of Representatives-Chris Redfern","Ohio House of Representatives"
-"Comment submitted by Daniel E. Estrin, Supervising Attorney, Pace Environmental Litigation Clinic, Inc. on behalf of Catskill Mountains Chapter of Trout Unlimited, Inc., Theodore Gordon Flyfishers, Inc., Catskills-Delaware Natural Water Alliance, Inc., Federated Sportsman's Clubs of Ulster County, Inc. and Riverkeeper, Inc.","Catskill Mountains Chapter of Trout Unlimited, Inc.
+"Comment submitted by Daniel E. Estrin, Supervising Attorney, Pace Environmental Litigation Clinic, Inc. on behalf of Catskill Mountains Chapter of Trout Unlimited, Inc., Theodore Gordon Flyfishers, Inc., Catskills-Delaware Natural Water Alliance, Inc., Federated Sportsman's Clubs of Ulster County, Inc. and Riverkeeper, Inc.","Pace Environmental Litigation Clinic, Inc.
+Catskill Mountains Chapter of Trout Unlimited, Inc.
 Theodore Gordon Flyfishers, Inc.
 Catskills-Delaware Natural Water Alliance, Inc.
 Federated Sportsman's Clubs of Ulster County, Inc.
@@ -8143,7 +8190,8 @@ Pharmaceutical Research and Manufacturers of America"
 "Comment Submitted by Stanley A. Plotkin, Vaxconsult","Vaxconsult"
 "ID--Healthwise",
 "Peta Email","Peta"
-"Comment submitted by Norman W. Bernstein, Member, N.W. Bernstein & Associates, LLC on behalf of Eco Power Solutions (USA) Corp. (Eco Power)","Eco Power Solutions (USA) Corp. (Eco Power)"
+"Comment submitted by Norman W. Bernstein, Member, N.W. Bernstein & Associates, LLC on behalf of Eco Power Solutions (USA) Corp. (Eco Power)","N.W. Bernstein & Associates, LLC
+Eco Power Solutions (USA) Corp. (Eco Power)"
 "Retired Educator",
 "Comment from Cherokee Shorter","Cherokee Shorter"
 "Late comment submitted by Tom Kuchnicki, P&T Contractors Inc.","P&T Contractors Inc."
@@ -8166,7 +8214,7 @@ New Mexico"
 "Virginia Vorhis",
 "Comment submitted by Hank Giclas, California Farm Bureau Federation and Western Growers Comments","California Farm Bureau Federation
 Western Growers"
-"J. Milobar, Senior Environmental Control Analyst, Timken 
+"J. Milobar, Senior Environmental Control Analyst, Timken
 
 
 
@@ -8399,7 +8447,8 @@ London Safety Code for Electro-Medical Apparatus"
 "Baum, Victor--MIPPA 139","MIPPA"
 "Comment submitted by Thomas W. Cosgrove, Senior Vice President, Farm Credit East, ACA","Farm Credit East, ACA"
 "American",
-"Comment submitted by Margaret Wilson Sembos, Kestrel Horizons, LLC on behalf of Curtis Schopp, National Salvage & Service Corporation (NSSC)",
+"Comment submitted by Margaret Wilson Sembos, Kestrel Horizons, LLC on behalf of Curtis Schopp, National Salvage & Service Corporation (NSSC)","Kestrel Horizons, LLC
+National Salvage & Service Corporation (NSSC)"
 "Technical Affairs Committee of the Association of Global Automakers, Inc.","Association of Global Automakers, Inc."
 "Comment focusing on ""The proposed Department of Homeland Security (DHS) personnel system"" submitted by C. Theodora Rees",
 "Comment submitted by Jeffry Thornsberry, Asstant Professor of Biology, Northwest Missouri State University",
@@ -8439,10 +8488,12 @@ CG"
 "Comment submitted by Mayra Quirindongo, Health and Environment Program, Natural Resources Defense Council (NRDC)","Natural Resources Defense Council (NRDC)"
 "Comment submitted by Andrew J. Black, President and Chief Executive Officer (CEO), Association of Oil Pipe Lines (AOPL)","Association of Oil Pipe Lines (AOPL)"
 "B R S",
-"Comment submitted by Lauren E. Freeman, Hunton and Williams, on behalf of Utility Air Regulatory Group","Utility Air Regulatory Group"
+"Comment submitted by Lauren E. Freeman, Hunton and Williams, on behalf of Utility Air Regulatory Group","Hunton and Williams
+Utility Air Regulatory Group"
 "Texoma Community Credit Union","Texoma Community Credit Union"
 "National Endangered Species Act Reform Coalition","National Endangered Species Act Reform Coalition"
-"Comment submitted by Mark N. Duvall, Beveridge & Diamond PC on behalf of Halliburton Energy Services, Inc.","Halliburton Energy Services, Inc."
+"Comment submitted by Mark N. Duvall, Beveridge & Diamond PC on behalf of Halliburton Energy Services, Inc.","Beveridge & Diamond PC
+Halliburton Energy Services, Inc."
 "A Reliable Training",
 "National Alliance for Public Charter Schools","National Alliance for Public Charter Schools"
 "myself US CITIZEN",
@@ -8553,7 +8604,8 @@ Bridgestone"
 National Senior Citizens Law Center"
 "Roxane Laboratories - Comment ","Roxane Laboratories"
 "The Isaiah Mays-Bill Mauldin American Legion Post 137","Isaiah Mays-Bill Mauldin American Legion"
-"Comment submitted by Pathenia B. Evans and Dennis Lane, Stinson Morrison Hecker LLP, Counsel, on behalf of the City of Independence, Missouri dba Independence Power and Light (IPL)","City of Independence, Missouri
+"Comment submitted by Pathenia B. Evans and Dennis Lane, Stinson Morrison Hecker LLP, Counsel, on behalf of the City of Independence, Missouri dba Independence Power and Light (IPL)","Stinson Morrison Hecker LLP
+City of Independence, Missouri
 Independence Power and Light (IPL)"
 "Randy Goldberg, Health Professional - Comment ",
 "Comment submitted by Tony N. Brown, County Manager, State of North Carolina, County of Halifax","State of North Carolina
@@ -8814,7 +8866,7 @@ Environmental Defense Fund (EDF)"
 "Association of Home Appliance Manufacturers (AHAM)","Association of Home Appliance Manufacturers (AHAM)"
 "Comment from Konstantinos Farsalinos, MD",
 "Waterkeeper","Waterkeeper"
-"Comment, by Morganite Incorporated, regarding the proposed TSCA Inventory Update Rule 
+"Comment, by Morganite Incorporated, regarding the proposed TSCA Inventory Update Rule
 
 
 
@@ -8917,7 +8969,8 @@ NET"
 "CAL OSHA","CAL OSHA"
 "Comment from George A. Rosello",
 "ISPE - Comment",
-"Comment submitted by Thomas Cmar, Coal Program Attorney, Earthjustice on behalf of Environmental Integrity Project et al. (Appendices and Exhibits)","Environmental Integrity Project"
+"Comment submitted by Thomas Cmar, Coal Program Attorney, Earthjustice on behalf of Environmental Integrity Project et al. (Appendices and Exhibits)","Earthjustice
+Environmental Integrity Project"
 "WI-Barnett, Edward",
 "NC NSR/PSD Revision - NRDC Accompaniment (Att 7-pt2)",
 "House of Representatives","House of Representatives"
@@ -9027,7 +9080,8 @@ Meleana's Farm"
 "Comment submitted by Barry Whatley, Spalding Gas [A-91-74-IV-D-291]","Spalding Gas"
 "Kuhn, Ronald--ANTI-MARKUP, IDTF","ANTI-MARKUP, IDTF"
 "Comment from The Queen's Medical Center","Queen's Medical Center"
-"Comment submitted by Paul Gutermann, Akin Gump Strauss Hauer & Feld, LLP on behalf of Dynegy Midwest Generation Inc. (DMG)","Dynegy Midwest Generation Inc. (DMG)"
+"Comment submitted by Paul Gutermann, Akin Gump Strauss Hauer & Feld, LLP on behalf of Dynegy Midwest Generation Inc. (DMG)","Akin Gump Strauss Hauer & Feld, LLP
+Dynegy Midwest Generation Inc. (DMG)"
 "Berkeley Patients Group","Berkeley Patients Group"
 "Roger Love  Comments Rep Case Procedures",
 "Comment submitted by J. LaRocca",
@@ -9134,7 +9188,7 @@ AOPA"
 "comment on: Expedited Determination Procedures for Provider Service Terminations (BIPA 521)",
 "Comment submitted by Smith (no first name provided)",
 "Comment submitted by J. Bandarra",
-"Comment submitted by Lisa DeAlmeida, North Carolina Justice Center on behalf of Eliazar (No surname provided)","Eliazar"
+"Comment submitted by Lisa DeAlmeida, North Carolina Justice Center on behalf of Eliazar (No surname provided)","North Carolina Justice Center"
 "Comment submitted by Persis D. Luke, Assistant Commissioner, Office of Environmental, Health and Safety, NYC Environmental Protection","NYC Environmental Protection"
 "Karson Collateral","Karson Collateral"
 "Late comment submitted by G. Hall",
@@ -9286,7 +9340,8 @@ Association of Local Air Pollution Control Officials (ALAPCO)"
 "Comment submitted by K. Potts",
 "Comment from Ellen Eden",
 "Comment submitted by T. Peacock-Broyles ",
-"Comment submitted by Snow, Christensen & Martineau on behalf of the Provo River Water Users Association (""PRWUA""), the Metropolitan Water District of Salt Lake & Sandy (""MWDSLS""), Salt Lake City (""SLC"") et al","Provo River Water Users Association (""PRWUA"")
+"Comment submitted by Snow, Christensen & Martineau on behalf of the Provo River Water Users Association (""PRWUA""), the Metropolitan Water District of Salt Lake & Sandy (""MWDSLS""), Salt Lake City (""SLC"") et al","Snow, Christensen & Martineau
+Provo River Water Users Association (""PRWUA"")
 Metropolitan Water District of Salt Lake & Sandy (""MWDSLS"")
 Salt Lake City (""SLC"")"
 "Comment submitted by W. Eshelman",
@@ -9895,7 +9950,8 @@ AFGE/AFL-CIO"
 "Society for Cardiovascular Angiography and Interventions, Dawn Hopkins on Behalf of SCAI--DC","Society for Cardiovascular Angiography and Interventions
 SCAI"
 "Rebuttal for Real Trading, LLC- Stainless Products- HTS 7304416045 - BIS-2018-0006-81483","Real Trading, LLC"
-"Comment submitted by GRM Insurance LLC on behalf of Trumbull and Mahoning Counties, OH","Trumbull and Mahoning Counties"
+"Comment submitted by GRM Insurance LLC on behalf of Trumbull and Mahoning Counties, OH","GRM Insurance LLC
+Trumbull and Mahoning Counties"
 "CS: Aero/Bio/Hydroponics, Containers- Constable , J Edward",
 "Comment Submitted by Stephen M. England, RLA, Martin Marietta Materials Inc.- MidAtlantic","Martin Marietta Materials Inc."
 "CS: Aero/Bio/Hydroponics- Heitkamp, Larry",
@@ -9916,7 +9972,8 @@ City of New York"
 "LS: Sulfur, HypochlorousAcid- OTA (Wyard, Gwendolyn)",
 "ZXC Mojave Trails Form Postcards 4",
 "Rebuttal for PRIMROSE ALLOYS INC  - BIS-2018-0006-162315","PRIMROSE ALLOYS INC"
-"Comment submitted by Winston K. Borkowski, Hopping Green & Sams on Behalf of the Florida Electric Power Coordinating Group (FCG)","Florida Electric Power Coordinating Group (FCG)"
+"Comment submitted by Winston K. Borkowski, Hopping Green & Sams on Behalf of the Florida Electric Power Coordinating Group (FCG)","Hopping Green & Sams
+Florida Electric Power Coordinating Group (FCG)"
 "2009/08/25-Comment (5) of Shane Beason, on Behalf of Monarch Steel of Alabama, on Proposed Rule ""Limiting the Quantity of Byproduct Material in a Generally Licensed Device""","Monarch Steel of Alabama"
 "BIS Decision Memo - BIS-2018-0006-89687",
 "Surrebuttal on Magellan Corporation - BIS-2018-0006-6963","Magellan Corporation"
@@ -9951,7 +10008,8 @@ Neoprobe Corporation"
 "BIS Decision Memo - BIS-2018-0006-83781","BIS"
 "Comment 2: Pittman/Zenith Administrators 10/09/07","Pittman
 Zenith Administrators"
-"Comment submitted by Michael K. Glenn, Counsel, Porter, Wright, Morris & Arthur on behalf of the American Paper Institute and the National Forest Products Association (API/NFPA) [A-90-37-II-D-178]","American Paper Institute
+"Comment submitted by Michael K. Glenn, Counsel, Porter, Wright, Morris & Arthur on behalf of the American Paper Institute and the National Forest Products Association (API/NFPA) [A-90-37-II-D-178]","Porter, Wright, Morris & Arthur
+American Paper Institute
 National Forest Products Association (API/NFPA)"
 "BIS Decision Memo - BIS-2018-0006-84877","BIS"
 "Comments from Beyond Pesticides/National Coalition Re: Carbaryl","Beyond Pesticides/National Coalition"
@@ -10016,8 +10074,8 @@ CHANGE.ORG"
 "Enclosure 18: Non-consensus Comments from participating American Optometric Association (AOA) and American Academy of Ophthalmology (AAO) panel members","American Academy of Ophthalmology (AAO)
 American Optometric Association (AOA)"
 "xHS-AuxOtherIng-Wunsch, Christopher: Citizen",
-"Comment submitted by Shaun A. Goho, Deputy Director et al., Emmett Environmental Law & Policy Clinic at Harvard Law School on behalf of Philippe Gandjean et al.  (Part 3 of 4)",
-"Comment submitted by Commissioner's Court, Shelby County et al.","Commissioner's Court"
+"Comment submitted by Shaun A. Goho, Deputy Director et al., Emmett Environmental Law & Policy Clinic at Harvard Law School on behalf of Philippe Gandjean et al.  (Part 3 of 4)","Emmett Environmental Law & Policy Clinic at Harvard Law School"
+"Comment submitted by Commissioner's Court, Shelby County et al.","Shelby County"
 "Comment from Pat Hallihan, Citizen of the United States of America",
 "Rebuttal for Independent Can Company (ICC) - BIS-2018-0006-31032","Independent Can Company (ICC)"
 "Accu Path Plus Derm Path Plus Pathology & Dermatopathology-FL","Accu Path Plus Derm Path Plus Pathology & Dermatopathology"
@@ -10165,7 +10223,7 @@ National Cattlemen's Beef Association (NCBA)"
 Nevada Division of Environmental Protection (NDEP)","Nevada Division of Environmental Protection (NDEP)"
 "Comment from Petrou, Rodopi, ",
 "www.keepeanesinformed.com","www.keepeanesinformed.com"
-"Rebuttal for Norca Industrial Company LLC - BIS-2018-0006-107073","Norca Industrial Company LLC"
+"The College of William and Mary (CWM)","Norca Industrial Company LLC"
 "BIS-2018-0006-31561 - F&P America Mfg., Inc. - Carbon and Alloy Flat - HTS 7210490091 - Objection 1","F&P America Mfg., Inc."
 "LC_Animal welfare_Cheryl Vigoda","Animal welfare"
 "Comment from LARRY WILSON, US TAXPAYER",
@@ -10175,7 +10233,8 @@ Nevada Division of Environmental Protection (NDEP)","Nevada Division of Environm
 "Comment from susan baker, NA",
 "Maureen O'Connor - GIPSA Farm Bill NPR Comment",
 "Comment submitted by Darren Groth, Gas Well Coordinator, Community Development and Planning, City of Arlington, TX","City of Arlington, TX"
-"Comment submitted by R. Timothy Columbus and Eva V. Rigamonti, Steptoe & Johnson LLP on behalf of The National Association of Convenience Stores (NACS) and Society of Independent Gasoline Marketers of America (SIGMA)","National Association of Convenience Stores (NACS)
+"Comment submitted by R. Timothy Columbus and Eva V. Rigamonti, Steptoe & Johnson LLP on behalf of The National Association of Convenience Stores (NACS) and Society of Independent Gasoline Marketers of America (SIGMA)","Steptoe & Johnson LLP
+National Association of Convenience Stores (NACS)
 Society of Independent Gasoline Marketers of America (SIGMA)"
 "HS: 2018 Sunset(Carrageenan)- FMC Delwiche, Jeannine",
 "Selectboard, Town of Warwick","Town of Warwick"
@@ -10258,7 +10317,7 @@ Greenpeace"
 "Spanish NC Ag - Garcia, Sergio G..pdf ","Spanish NC Ag"
 "Pro Life/Save Life","Pro Life/Save Life"
 "UFW Foundation - Lopez Vargas, Teofilo","UFW Foundation"
-"Comment submitted by Tom Bressner, Executive Director, Wisconsin 
+"Comment submitted by Tom Bressner, Executive Director, Wisconsin
 Agri-Business Association (WABA)","Wisconsin Agri-Business Association (WABA)"
 "The College of William and Mary (CWM)","The College of William and Mary (CWM)"
 "Helen Woerner  - GIPSA Farm Bill NPR Comment",
@@ -10391,7 +10450,8 @@ Macdermid Agricultural Solutions, Inc. (MAS)"
 "cook, velvet",
 "The California Trucking Association (CTA)","The California Trucking Association (CTA)"
 "Comment submitted by Alvin J. Bussan, University of Wisconsin-Madison","University of Wisconsin-Madison"
-"Comment submitted by Charles Franklin, Akin Gump Strauss Hauer & Feld, LLP on behalf of  V. Bruce Thompson, President, American Exploration & Production Council (AXPC)","American Exploration & Production Council (AXPC)"
+"Comment submitted by Charles Franklin, Akin Gump Strauss Hauer & Feld, LLP on behalf of  V. Bruce Thompson, President, American Exploration & Production Council (AXPC)","Akin Gump Strauss Hauer & Feld, LLP
+American Exploration & Production Council (AXPC)"
 "molof, valerie",
 "Hunter College, City University of New York","Hunter College, City University of New York"
 "The Honorable Gary R. Herbert, Governor",
@@ -10465,7 +10525,7 @@ National Oceanic and Atmospheric Administration"
 "Comment Submitted by Dan Fay, Food Bank of Contra Costa and Solano","Food Bank of Contra Costa and Solano"
 "CHRISTIANSON MARY DECKER",
 "Fwdpublic comment on federal register ",
-"The Virginia Vintagers","Virginia Vintagers"
+"The Virginia Vintagers","The Virginia Vintagers"
 "Comment Submitted by Clifton Carrington, Faith & Credit Roundtable / CRL","Faith & Credit Roundtable
 CRL"
 "WV Bureau of Senior Services - Dudley, Thomas","WV Bureau of Senior Services"
@@ -10502,7 +10562,8 @@ School Superintendents Association (AASA)"
 "BIS-2018-0006-65779 - Tioga Pipe, Inc. - Carbon and Alloy Pipe and Tube - HTS 7304598025 - Objection 1","Tioga Pipe, Inc."
 "Comment from CALVERT REESE",
 "Comment submitted by Ernest C. Baynard, III, Assistant Secretary, Environment, Safety and Health, Department of Energy (DOE) [A-87-20-IV-I-14]","Department of Energy (DOE)"
-"Comment submitted by Edward M. Ruckert, Attoney at Law, McDermott Will & Emery on behalf of the Crop Protection Coalition (CPC)","Crop Protection Coalition (CPC)"
+"Comment submitted by Edward M. Ruckert, Attoney at Law, McDermott Will & Emery on behalf of the Crop Protection Coalition (CPC)","McDermott Will & Emery
+Crop Protection Coalition (CPC)"
 "Rutgers school of nursing NJ - Multiple Letters 2","Rutgers school of nursing"
 "Comment from The Federation of Hillside and Canyon Associations, Inc.","Federation of Hillside and Canyon Associations, Inc."
 "Sierra Club, Pennsylvania Comments","Sierra Club"
@@ -10639,7 +10700,8 @@ Produce Marketing Association (PMA)"
 "Comment from sharon brandon",
 "Comment from June Williams, ""Farm and Ranch Freedom Alliance""","Farm and Ranch Freedom Alliance"
 "Nichols Family",
-"Comment submitted by Lauren E. Freeman, Hunton & Williams LLP, on behalf of Utility Air Regulatory Group (UARG)","Utility Air Regulatory Group (UARG)"
+"Comment submitted by Lauren E. Freeman, Hunton & Williams LLP, on behalf of Utility Air Regulatory Group (UARG)","Hunton & Williams LLP
+Utility Air Regulatory Group (UARG)"
 "BIS-2018-0006-15949 - Mirror Metals, Inc.  - Stainless Products - HTS 7219900025 - Objection 1","Mirror Metals, Inc."
 "Comment from Hyman, Phelps & McNamara. P.C.","Hyman, Phelps & McNamara. P.C."
 "Chairman, Nebraska Corn Board","Nebraska Corn Board"
@@ -10733,7 +10795,8 @@ Horticultural Research Institute"
 "WOODLAND PARK POLICE DEPARTMENT","WOODLAND PARK POLICE DEPARTMENT"
 "Express Association of America/European Express Association","European Express Association
 Express Association of America"
-"Late comment submitted by Lauren F. Freeman, Partner, Hunton and Williams on behalf of Utility Air Regulatory Group (UARG)","Utility Air Regulatory Group (UARG)"
+"Late comment submitted by Lauren F. Freeman, Partner, Hunton and Williams on behalf of Utility Air Regulatory Group (UARG)","Hunton and Williams
+Utility Air Regulatory Group (UARG)"
 "Comment submitted by Jeff McKay, Deputy Air Pollution Control Officer, Bay Area Air Quality Management District (BAAQMD)","Bay Area Air Quality Management District (BAAQMD)"
 "GarVin Const. Inc. / AllSteel Inc.","AllSteel Inc.
 GarVin Const. Inc."
@@ -10819,7 +10882,7 @@ Precision Marshall Steel"
 "Comment from Univ. of Tenn. Law School Class (Radacsy, John)",
 "Comment from KIMBERLY CARLIN, PRIVATE CITIZEN",
 "Comment from Bryan Lynch Marvin Isgur, et al., Committee of Concerned Bankruptcy Judges","Committee of Concerned Bankruptcy Judges"
-"BIS DECISION MEMO - BIS-2018-0002-4894","BIS"
+"BIS DECISION MEMO - BIS-2018-0002-4894",
 "MASLabor, Amigos Labor Solutions, Practical Employee Solutions, et.al.  - Whitley-Fulton, Elizabeth","MASLabor
 Amigos Labor Solutions
 Practical Employee Solutions"
@@ -11133,7 +11196,8 @@ FMCA"
 "Triple C Concrete  - Comments","Triple C Concrete"
 "Comment submitted by Phillip Palczer, General Manager, Memphis Ready-Mix","Memphis Ready-Mix"
 "IHS Markit","IHS Markit"
-"Comment on proposed rule changes relating to the Coal Combustion Wastes Texas Surface Mining and Reclamation Program, submitted by Michelle A. McFaddin, Potts & Reilly, L.L.P. on behalf of Neighbors for Neighbors, Inc.","Neighbors for Neighbors, Inc."
+"Comment on proposed rule changes relating to the Coal Combustion Wastes Texas Surface Mining and Reclamation Program, submitted by Michelle A. McFaddin, Potts & Reilly, L.L.P. on behalf of Neighbors for Neighbors, Inc.","Potts & Reilly, L.L.P.
+Neighbors for Neighbors, Inc."
 "Comment from Leatrice Eiseman, resulations.gov",
 "Comment from Juan Guillermo Agudelo Isaza, Industria de Alimentos Zenu (Gnch)","Industria de Alimentos Zenu (Gnch)"
 "Endologix, McDermott, John--CA","Endologix"
@@ -11622,7 +11686,7 @@ Compressed Gas Association (CGA)"
 "Comment by L. Meade on AW84",
 "Comment from Jordan Moritz, Sun Tan City","Sun Tan City"
 "Comment submitted by Sarosh J. H. Manekshaw, Director
-Environmental, Safety and Health Affairs, Pennzoil Company 
+Environmental, Safety and Health Affairs, Pennzoil Company
 [A-91-09-IV-D-10]","Pennzoil Company"
 "palivoda, loredana: ",
 "National Residential","National Residential"
@@ -11636,7 +11700,7 @@ Environmental, Safety and Health Affairs, Pennzoil Company
 "lpa",
 "Walter Higginbotham AR",
 "9-8402: Comment from LAURA GRECO",
-"Comment submitted by Bob Campbell, President, 
+"Comment submitted by Bob Campbell, President,
 Board of Directors, Northeast Pa. Audubon Society","Northeast Pa. Audubon Society"
 "Henry Geisperger",
 "BIS-2018-0006-164464 - Tubos_Reunidos_America_Inc - Stainless Products - HTS 7304490060 - Objection 1","Tubos_Reunidos_America_Inc"
@@ -11679,7 +11743,8 @@ Board of Directors, Northeast Pa. Audubon Society","Northeast Pa. Audubon Societ
 "ES Enviro Science Incorporated","Enviro Science Incorporated"
 "Comment submitted by Stephen S. Weaver, Vice President, Roadway, Strasburg Rail Road Company","Strasburg Rail Road Company"
 "Regeneration Massachusetts","Regeneration Massachusetts"
-"STATEMENT OF LEE P. HUGHES, VICE PRESIDENTCORPORATE ENVIRONMENTAL CONTROL BAYER CORPORATION on behalf of the AMERICAN CHEMISTRY COUNCIL before the SENATE ENVIRONMENT AND PUBLIC WORKS COMMITTEEon CLEAN AIR ACT RESIDUAL RISK","AMERICAN CHEMISTRY COUNCIL"
+"STATEMENT OF LEE P. HUGHES, VICE PRESIDENTCORPORATE ENVIRONMENTAL CONTROL BAYER CORPORATION on behalf of the AMERICAN CHEMISTRY COUNCIL before the SENATE ENVIRONMENT AND PUBLIC WORKS COMMITTEEon CLEAN AIR ACT RESIDUAL RISK","BAYER CORPORATION
+AMERICAN CHEMISTRY COUNCIL"
 "hERMANDAD DE EMPLEADOS DE OFICINA COMERCIO Y RAMAS ANEXAS HEO","hERMANDAD DE EMPLEADOS DE OFICINA COMERCIO Y RAMAS ANEXAS HEO"
 "Outpatient Ophthalmic Surg Soc, Am Ac of Ophthalmology, Am Soc of Cataract and Refractive Surg, ASRS, SEE, Romansky, Michael--MD","ASRS
 SEE
@@ -11803,7 +11868,7 @@ REAM
 Moose"
 "Comment Submitted by Karthik Kumar Kumbha Shantharam",
 "Mario Curomo, Secretary of State For New York - Comment",
-"Comment submitted by Alden Hathaway, PE CEM, 
+"Comment submitted by Alden Hathaway, PE CEM,
 SVP Business Development, Sterling Planet, Inc.","Sterling Planet, Inc."
 "Comment Received from the United Keetoowah Band of Cherokee Indians in Oklahoma","United Keetoowah Band of Cherokee Indians"
 "FAR Case 2007-013, Employment Eligibility Verifiction (Comment # 24)",
@@ -11825,7 +11890,8 @@ SVP Business Development, Sterling Planet, Inc.","Sterling Planet, Inc."
 "National Cattlemen's Beef Association, a contractor to the Beef Checkoff","National Cattlemen's Beef Association
 Beef Checkoff"
 "Comment submitted by Charles W. Carry, Chief Engineer, General Manager and Gregory M. Adams, Assistant Departmental Engineer, Office Engineering Department, Los Angeles County Sanitation Districts (LACSD), California [A-90-37-IV-D-212]","Los Angeles County Sanitation Districts (LACSD)"
-"Comment submitted by Mohammad O. Jazil, Attorney, Hopping Green & Sams, PA on behalf of Sugar Cane Growers Cooperative of Florida- Meeting of the Environmental Regulation Commission  Volume I  May 30, 2002","Sugar Cane Growers Cooperative of Florida"
+"Comment submitted by Mohammad O. Jazil, Attorney, Hopping Green & Sams, PA on behalf of Sugar Cane Growers Cooperative of Florida- Meeting of the Environmental Regulation Commission  Volume I  May 30, 2002","Hopping Green & Sams, PA
+Sugar Cane Growers Cooperative of Florida"
 "NRA-ILA/VFW/American Legion","NRA-ILA
 VFW
 American Legion"
@@ -11954,7 +12020,8 @@ Daimler"
 "Comment focusing on ""IAWA strongly supports the general ideas in the draft blending policy"" submitted by  Robert Clavel, President, Illinois Association of Wastewater Agencies (IAWA)","Illinois Association of Wastewater Agencies (IAWA)"
 "North Carolina civil supporter",
 "CVS Caremark -- DC","CVS Caremark"
-"Comment submitted by Kathryn M. Amirpashaie, Law Office of Kathryn M. Amirpashaie, PLC, on behalf of The Sierra Club","The Sierra Club"
+"Comment submitted by Kathryn M. Amirpashaie, Law Office of Kathryn M. Amirpashaie, PLC, on behalf of The Sierra Club","Law Office of Kathryn M. Amirpashaie, PLC
+Sierra Club"
 "Planned Parenthood Mass Mailing, Julie, Bass Ransom - NC","Planned Parenthood"
 "_LC-Animal Welfare-Poultry-R Lloyd",
 "Marni Beals IL",
@@ -11964,7 +12031,8 @@ Daimler"
 "mondelle greene",
 "14-1229-206: Comment from CURTIS HAUFF",
 "MSD of Mt. Vernon","MSD of Mt. Vernon"
-"Comment submitted by Lucinda Minton Langworthy and Allison D. Wood, Hunton & Williams on behalf of The Utility Air Regulatory Group (UARG) ","The Utility Air Regulatory Group (UARG) "
+"Comment submitted by Lucinda Minton Langworthy and Allison D. Wood, Hunton & Williams on behalf of The Utility Air Regulatory Group (UARG) ","Hunton & Williams
+The Utility Air Regulatory Group (UARG) "
 "Comment submitted by Bill Steinhauser, Managerm Environmental Affairs, Lower Colorado River Authority (LCRA), Texas","Lower Colorado River Authority (LCRA)"
 "2010-0041 Humane Society Members 6","Humane Society"
 "EIS Scoping Comments of Helen Jean Mouat Maas",
@@ -11993,7 +12061,9 @@ Association of American Publishers"
 "Comment Submitted by Cary Plummer, Paramount Investment Corp-Mortgage Div","Paramount Investment Corp"
 "Comment from Frederick Engle, Office of the Secretary of Defense","Office of the Secretary of Defense"
 "Rebuttal for Sandvik Materials Technology - BIS-2018-0006-145056","Sandvik Materials Technology"
-"Comment submitted by Shannon Baker-Branstetter, Consumers Union and David Bradley, National Community Action Foundation on behalf of the Consumer and Social Justice Advocates (CSJA)","Consumer and Social Justice Advocates (CSJA)"
+"Comment submitted by Shannon Baker-Branstetter, Consumers Union and David Bradley, National Community Action Foundation on behalf of the Consumer and Social Justice Advocates (CSJA)","Consumers Union
+National Community Action Foundation
+Consumer and Social Justice Advocates (CSJA)"
 "MM1 Comment Submitted by Sharon Hendricskon-Pfeil",
 "47-19-2: GENETIC AND CELLULAR MECHANISMS IN CHROMIUM AND NICKEL CARCINOGENESIS CONSIDERING EPIDEMIOLOGIC FINDINGS",
 "Bimbo_FrancisLewis",
@@ -12002,7 +12072,7 @@ Association of American Publishers"
 "22-855: Comment from TOM ADEZU",
 "PComments J",
 "Comment submitted by Ford B. West, President, The Fertilizer Institute, on behalf of its member companies","The Fertilizer Institute"
-"Pat Deegan, PhD & Associates, LLC (Work)","PhD & Associates, LLC"
+"Pat Deegan, PhD & Associates, LLC (Work)","Pat Deegan, PhD & Associates, LLC"
 "MI--interRAI","interRAI"
 "Globe University?minnesota School of Business","Globe University?minnesota School of Business"
 "Comment submitted by Willie R. Taylor, Director, Office of Environmental Policy and Compliance, U.S. Department of the Interior","U.S. Department of the Interior"
@@ -12097,7 +12167,8 @@ RFI"
 "Chientsung Lu",
 "MOYNIHEN DEBRA",
 "Comment (619) of Bonnie Bluestein on Waste Confidence - Continued Storage of Spent Nuclear Fuel",
-"Comment submitted by Alan D. Wertepny, Mock, Roos, & Associates, Inc., MS4 Coordinator, on behalf of Palm Beach County MS4 NPDES","Palm Beach County MS4 NPDES"
+"Comment submitted by Alan D. Wertepny, Mock, Roos, & Associates, Inc., MS4 Coordinator, on behalf of Palm Beach County MS4 NPDES","Mock, Roos, & Associates, Inc.
+Palm Beach County"
 "Arizona Department of Public Safety, Retired State Patrol Officer","Arizona Department of Public Safety"
 "gbgdds - Comment ",
 "9-8277: Comment from MARYLOU ORENTT",
@@ -12375,7 +12446,8 @@ American Honda Motor Co., Inc."
 "- PAPPAS, JAMES",
 "17: WRITTEN COMMENTS RECEIVED IN RESPONSE TO FEDERAL REGISTER OF MAY 18, 2006",
 "Comment Submitted by Al Majorovas, the NRP Group","NRP Group"
-"Comment from James M. Gabelbauer, Gypsum Supply Co., on behalf of the Specialty Building Material Distributors Safety Coalition (SBMDSC)","Specialty Building Material Distributors Safety Coalition (SBMDSC)"
+"Comment from James M. Gabelbauer, Gypsum Supply Co., on behalf of the Specialty Building Material Distributors Safety Coalition (SBMDSC)","Gypsum Supply Co.
+Specialty Building Material Distributors Safety Coalition (SBMDSC)"
 "Williams Mullen","Williams Mullen"
 "Comment #18 - University of Colorado at Boulder","University of Colorado at Boulder"
 "janice palma-glennie - Comments",
@@ -12465,7 +12537,8 @@ American Honda Motor Co., Inc."
 "GRIFFIN, CAROL",
 "water inspired","water inspired"
 "colahan, conrad",
-"Comment submitted by Scott H. Thomas and Robert D. Anderson, Fennemore Craig, P.C. on behalf of Home Builders Association of Central Arizona (HBACA)","Home Builders Association of Central Arizona (HBACA)"
+"Comment submitted by Scott H. Thomas and Robert D. Anderson, Fennemore Craig, P.C. on behalf of Home Builders Association of Central Arizona (HBACA)","Fennemore Craig, P.C.
+Home Builders Association of Central Arizona (HBACA)"
 "Comment from HEATHER CORRELL",
 "Comment Submitted by Mike Arodak, NA",
 "Comment from Kay  News",
@@ -12584,7 +12657,8 @@ American Honda Motor Co., Inc."
 "- Deleonardis's, Domonic",
 "Comment submitted by Scott Cassel, Executive Director, Chief Executive Ofifcer, Product Stewardship Institute, Inc. (PSI)","Product Stewardship Institute, Inc. (PSI)"
 "Larsen Orien Ward",
-"Comment submitted by Chet M. Thompson and Robert Meyers, Crowell & Moring LLP on behalf of Homer-City Owner-Lessors, LLC","Homer-City Owner-Lessors, LLC"
+"Comment submitted by Chet M. Thompson and Robert Meyers, Crowell & Moring LLP on behalf of Homer-City Owner-Lessors, LLC","Crowell & Moring LLP
+Homer-City Owner-Lessors, LLC"
 "Comment from Michael Morrow, N/A",
 "Taylor, Ian   American Gastroenterological Association MD","American Gastroenterological Association"
 "Comment Submitted by John Halas, NA",
@@ -12630,7 +12704,7 @@ Kruse Vineyards"
 "Comment submitted by Hasan Ikhrata, Executive Director, Southern California Association of Governments (SCAG)","Southern California Association of Governments (SCAG)"
 "[TF] Template Form Comment - Standish, Mason - First Round Comments",
 "Ryan Douglas Smith",
-"Comment submitted by Darren Van Steenwyk, Legislative Committee Chair, 
+"Comment submitted by Darren Van Steenwyk, Legislative Committee Chair,
 Pest Control Operators of California (PCOC)","Pest Control Operators of California (PCOC)"
 "CURRIE, PATRICIA",
 "Comment from Geiger, Andrew; University of Denver Law","University of Denver Law"
@@ -12695,7 +12769,8 @@ Pest Control Operators of California (PCOC)","Pest Control Operators of Californ
 "M&H Hotshot Express - Comments","M&H Hotshot Express"
 "Comment from Al Plante, N/A",
 "Angela A. Stanton, Ph.D. - Comment",
-"Comment submitted by Paul Connor, Richard Bozof, Attorneys, Law Offices of Spiegel and McDiarmid on behalf of Lincoln Electric System","Lincoln Electric System"
+"Comment submitted by Paul Connor, Richard Bozof, Attorneys, Law Offices of Spiegel and McDiarmid on behalf of Lincoln Electric System","Spiegel and McDiarmid
+Lincoln Electric System"
 "Comment submitted by Molly P. Pugh, Executive Director and Eugene C. Longest, President, Virginia Grain Producers Association (VGPA) ","Virginia Grain Producers Association (VGPA)"
 "Planned Parenthood Mass Mailing, Robert, Wunderlich - OR","Planned Parenthood"
 "BIS-2018-0006-0721 - TK Presta Danville LLC - Carbon and Alloy Pipe and Tube - HTS 7306305015 - Objection 1","TK Presta Danville LLC"
@@ -12724,7 +12799,8 @@ Pest Control Operators of California (PCOC)","Pest Control Operators of Californ
 "GOODART O'NEAL, Stephanie -- AR",
 "Rebuttal for F&P Georgia Mfg., Inc. - BIS-2018-0006-32574","F&P Georgia Mfg., Inc."
 "Alan Gale Rau",
-"Comment submitted by Harold W. Robbins, President, Bison Engineering, Inc. on behalf of Montana Sulphur & Chemical Co. (MSCC)","Montana Sulphur & Chemical Co. (MSCC)"
+"Comment submitted by Harold W. Robbins, President, Bison Engineering, Inc. on behalf of Montana Sulphur & Chemical Co. (MSCC)","Bison Engineering, Inc.
+Montana Sulphur & Chemical Co. (MSCC)"
 "US Central Bridge Corporate Federal Credit Union","US Central Bridge Corporate Federal Credit Union"
 "L-20-1378: Comment from JOHN MILLETT",
 "City of Arlington, Texas - Comments","City of Arlington, Texas"

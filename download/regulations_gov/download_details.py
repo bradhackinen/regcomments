@@ -19,24 +19,27 @@ def main(args):
     if args.documents:
         doc_type = 'document'
         dir = Path(args.root_dir)/'documents'
-        id_col = f'document_id'
+        id_col = 'document_id'
     else:
         doc_type = 'comment'
         dir = Path(args.root_dir)/'comments'
-        id_col = f'comment_id'
+        id_col = 'comment_id'
 
     api = API_request_handler()
 
     if args.index_file:
         index_file = args.index_file
     else:
-        index_file =  Path(args.root_dir)/f'{doc_type}_index.csv'
+        index_file = Path(args.root_dir)/f'{doc_type}_index.csv'
 
     print(f'Loading {doc_type} index {index_file}')
-    index_df = pd.read_csv(index_file,usecols=[id_col,'docket_id'])
+    index_df = pd.read_csv(index_file,usecols=[id_col,'agency_id','docket_id'])
+
+    # Some documents have no docket. Assign them to a common agency-level folder.
+    index_df['docket_id'] = [d if pd.notnull(d) else f'_{a}' for a,d in index_df[['agency_id','docket_id']].values]
 
     print('Scanning existing files')
-    existing = {f.split('.')[0] for d in archives.list_dockets(dir/'details') for f in archives.list_docket_files(dir/'details',d)}
+    existing = {f.split('.')[0] for d,f in archives.iter_docket_files(dir/'details',content=False)}
 
     index_df['exists'] = index_df[id_col].isin(existing)
 
@@ -50,7 +53,7 @@ def main(args):
         # Randomize docket order so that incompletely downloaded data represents a random sample
         dockets = list(remaining_df[['docket_id']].drop_duplicates().sample(frac=1)['docket_id'])
         for docket_id in dockets:
-            ids = set(remaining_df.loc[remaining_df['docket_id']==docket_id,id_col])
+            ids = set(remaining_df[remaining_df['docket_id'] == docket_id][id_col])
 
             details_file = dir/'details'/f'{docket_id}.zip'
             content_file = dir/'content'/f'{docket_id}.zip'

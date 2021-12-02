@@ -11,16 +11,13 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader,Dataset
 import pytorch_lightning
 from pytorch_lightning.callbacks import ModelCheckpoint, EarlyStopping
-
-from transformers import AutoTokenizer,BertForTokenClassification,BertModel
-
-from regDotGov.config import dataDir
+from transformers import AutoTokenizer,BertModel
+# from regDotGov.config import data_dir
 
 
 # Turn off toenizer parallelism (will use multiple workers instead, set with num_workers arg)
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
-# import numpy as np
 
 def findAll(tensor,target):
     for i in range(0,1+tensor.size(0)-target.size(0)):
@@ -37,7 +34,7 @@ def cleanText(s):
     s = unidecode(s)
 
     # Simplify whitespace
-    s = re.sub('\s+',' ',s)
+    s = re.sub(r'\s+',' ',s)
 
     # Ensure we aren't tripped up by extra whitespace
     s = s.strip()
@@ -66,31 +63,33 @@ class OrgExtractor(pytorch_lightning.LightningModule):
     def add_extractor_args(parent_parser):
         parser = ArgumentParser(parents=[parent_parser],add_help=False)
 
-        parser.add_argument('--bert_model',type=str),#,default='bert-base-multilingual-cased')
-        parser.add_argument('--max_len',type=int),#,default=128)
-        parser.add_argument('--batch_size',type=int),#,default=32)
-        parser.add_argument('--learning_rate',type=float),#,default=1e-5)
-        parser.add_argument('--num_workers',type=int),#,default=0)
+        parser.add_argument('--bert_model',type=str)
+        parser.add_argument('--max_len',type=int),
+        parser.add_argument('--batch_size',type=int),
+        parser.add_argument('--learning_rate',type=float),
+        parser.add_argument('--num_workers',type=int),
         parser.add_argument('--mark_newlines',type=str)
         parser.add_argument('--train_file',type=str)
         parser.add_argument('--validation_file',type=str)
         parser.add_argument('--test_file',type=str)
-        parser.add_argument('--extraction_device',type=str)
+        # parser.add_argument('--extraction_device',type=str)
+        parser.add_argument('--append_string_source',type=bool)
 
         return parser
 
-
     def __init__(self,
-                bert_model='bert-base-multilingual-cased',
-                max_len=128,
-                batch_size=32,
-                learning_rate=1e-5,
-                num_workers=0,
-                mark_newlines=False,
-                train_file=None,
-                validation_file=None,
-                test_file=None,
-                **unused_args):
+                    bert_model='bert-base-multilingual-cased',
+                    max_len=128,
+                    batch_size=32,
+                    learning_rate=1e-5,
+                    num_workers=0,
+                    mark_newlines=False,
+                    train_file=None,
+                    validation_file=None,
+                    test_file=None,
+                    # extraction_device = 'cpu',
+                    append_string_source=False,
+                    **unused_args):
 
         super(OrgExtractor, self).__init__()
         #
@@ -106,6 +105,8 @@ class OrgExtractor(pytorch_lightning.LightningModule):
         if self.hparams.train_file:
             self.train_file = Path(self.hparams.train_file)
             self.val_file = Path(self.hparams.validation_file)
+
+        if self.hparams.test_file:
             self.test_file = Path(self.hparams.test_file)
 
         self.tokenizer = AutoTokenizer.from_pretrained(self.hparams.bert_model)
@@ -114,7 +115,6 @@ class OrgExtractor(pytorch_lightning.LightningModule):
         self.dropout = torch.nn.Dropout(0.5)
 
         self.results = []
-
 
     def forward(self,batch):
         bert_out = self.transformer(
@@ -131,7 +131,6 @@ class OrgExtractor(pytorch_lightning.LightningModule):
         span_logits,start_logits = logits[:,:,0],logits[:,:,1]
 
         return span_logits,start_logits
-
 
     def preprocess_string(self,string):
 
@@ -161,9 +160,11 @@ class OrgExtractor(pytorch_lightning.LightningModule):
                 'attention_mask':attention_mask,
                 }
 
-
     def preprocess_matches(self,df):
-        for i,string,matches in df[['string','matches']].itertuples():
+        if self.hparams.append_string_source:
+            df['string'] = df['source'] + ' [SEP] ' + df['string']
+
+        for i,string,matches in df[['string','org_strings']].itertuples():
             encoded = self.preprocess_string(string)
             input_ids = encoded['input_ids']
             attention_mask = encoded['attention_mask']
@@ -173,28 +174,33 @@ class OrgExtractor(pytorch_lightning.LightningModule):
             starts = torch.zeros_like(input_ids).float()
 
             if matches and not pd.isnull(matches):
-                matches = [cleanText(m) for m in matches.split('\n')]
+                matches = [cleanText(m) for m in matches.split('\n') if m.strip()]
+                matches.sort(key=len,reverse=True)
                 for match in matches:
 
                     encodedMatch = self.tokenizer.encode_plus(match)
 
-                    #Note: Trim off [CLS] and [SEP] tokens
+                    # Note: Trim off [CLS] and [SEP] tokens
                     target = torch.tensor(encodedMatch['input_ids'][1:-1])
 
                     for start in findAll(input_ids,target):
-                        end = start + len(target)
-                        spans[start:end] = 1
-                        starts[start] = 1
+                        # Only start the match if it is not inside another match
+                        # (sometimes an issue with orgs that have short and long versions of their name)
+                        if not spans[start]:
+                            # Add the match
+                            end = start + len(target)
+                            spans[start:end] = 1
+                            starts[start] = 1
 
                 extracted = set(self.extractLabeled(encoded['processed'],spans,starts))
-                if not spans.max() > 0 or set(matches) != extracted:
+                if set(matches) != extracted:
                     print('\nWarning: Label construction failed (skipping observation)')
                     print('String:',string)
                     print('Encoded:',encoded['input_ids'])
                     print('Matches:',matches)
-                    print('Last target:',target)
-                    print('Spans:',spans)
-                    print('Starts:',starts)
+                    # print('Last target:',target)
+                    # print('Spans:',spans)
+                    # print('Starts:',starts)
                     print('Match locations:',list(findAll(input_ids,target)))
                     print('extracted:',extracted)
                     print('Pattern:',self.labelsToMatchPattern(spans,starts))
@@ -213,7 +219,6 @@ class OrgExtractor(pytorch_lightning.LightningModule):
                     'spans':spans,
                     'starts':starts
                     }
-
 
     def labelsToMatchPattern(self,spans,starts):
         pattern = ''.join('+' if starts[i] else ('-' if spans[i] else ' ') for i in range(1,len(spans)))
@@ -236,18 +241,18 @@ class OrgExtractor(pytorch_lightning.LightningModule):
                     print(string)
                     print(spans)
 
-    def extract(self,strings,get_entropy=True):
+    def extract(self,strings,get_entropy=True,device='cpu'):
 
         strings = list(strings)
-        inputLoader = DataLoader(InputData(strings,self),batch_size=self.hparams.batch_size,drop_last=False,num_workers=self.hparams.num_workers)
+        input_loader = DataLoader(InputData(strings,self),batch_size=self.hparams.batch_size,drop_last=False,num_workers=self.hparams.num_workers)
 
         self.eval()
-        self.to(self.hparams.extraction_device)
+        self.to(device)
         with torch.no_grad():
             with tqdm(total=len(strings)) as pbar:
-                for batch in inputLoader:
-                    input_ids = batch['input_ids'].to(self.hparams.extraction_device)
-                    mask = batch['attention_mask'].to(self.hparams.extraction_device)
+                for batch in input_loader:
+                    input_ids = batch['input_ids'].to(device)
+                    mask = batch['attention_mask'].to(device)
 
                     spans_logits,starts_logits = self({'input_ids':input_ids,'attention_mask':mask})
 
@@ -265,14 +270,13 @@ class OrgExtractor(pytorch_lightning.LightningModule):
                     for i in range(mask.shape[0]):
                         string = strings[batch['index'][i]]
                         processed = batch['processed'][i]
-                        matches = list(self.extractLabeled(processed,spans_hat[i],starts_hat[i]))
+                        extracted = list(self.extractLabeled(processed,spans_hat[i],starts_hat[i]))
                         if get_entropy:
-                            yield {'string':string,'matches':matches,'entropy':float(entropies[i].detach().cpu())}
+                            yield {'string':string,'extracted':extracted,'entropy':float(entropies[i].detach().cpu())}
                         else:
-                            yield {'string':string,'matches':matches}
+                            yield {'string':string,'extracted':extracted}
 
                     pbar.update(input_ids.shape[0])
-
 
     def prepare_data(self):
         trainDF = pd.read_csv(self.train_file)
@@ -307,7 +311,6 @@ class OrgExtractor(pytorch_lightning.LightningModule):
         span_logits,start_logits = self(batch)
         loss = 0.5*F.binary_cross_entropy_with_logits(span_logits,spans,weight=mask,reduction='mean') \
              + 0.5*F.binary_cross_entropy_with_logits(start_logits,starts,weight=mask,reduction='mean')
-
 
         tqdm_dict = {"train_loss": loss}
         output = OrderedDict({
@@ -351,9 +354,9 @@ class OrgExtractor(pytorch_lightning.LightningModule):
             # if self.test_data[batch['index'][i]]:
             #     test_string = self.test_data[batch['index'][i]]
             # processed = batch['processed'][i]
-            # matches = list(self.extractLabeled(processed,spans_hat[i],starts_hat[i]))
-            # if locs == locs_hat and matches:
-            #     print(f'matches: {matches}')
+            # extracted = list(self.extractLabeled(processed,spans_hat[i],starts_hat[i]))
+            # if locs == locs_hat and extracted:
+            #     print(f'extracted: {extracted}')
 
             # if (locs or locs_hat) and np.random.uniform(0,1) < 0.05:
             #     print(self.labelsToMatchPattern(spans[i],starts[i]))
@@ -421,8 +424,6 @@ class OrgExtractor(pytorch_lightning.LightningModule):
         return self.optimizer
 
 
-
-
 def get_args(args_list=[]):
 
     '''
@@ -434,8 +435,7 @@ def get_args(args_list=[]):
         - Model default hyperparameters are set in OrgExtractor.__init__
 
     '''
-
-    #Set up arg parsing so that it can take a list of args or read from the command line
+    # Set up arg parsing so that it can take a list of args or read from the command line
     parser = ArgumentParser()
 
     parser = OrgExtractor.add_extractor_args(parser)
@@ -476,8 +476,8 @@ def train_extractor(args_list=[]):
     callbacks.append(
         EarlyStopping(
             monitor='val_loss',
-            min_delta=1e-4, #Minimum change required to register an improvement
-            patience=5, #Number of epochs after no change has occurred before the model stops
+            min_delta=1e-4,   # Minimum change required to register an improvement
+            patience=5,   # Number of epochs after no change has occurred before the model stops
             mode='auto'))
 
     if args.checkpoint_path:
@@ -488,8 +488,8 @@ def train_extractor(args_list=[]):
         checkpoint_callback = False
 
     trainer = pytorch_lightning.Trainer.from_argparse_args(args,
-                                            callbacks=callbacks,
-                                            checkpoint_callback=checkpoint_callback)
+                                                            callbacks=callbacks,
+                                                            checkpoint_callback=checkpoint_callback)
 
     if args.log_path:
         pytorch_lightning.loggers.TensorBoardLogger(save_dir=Path(args.log_path))
@@ -508,7 +508,6 @@ def train_extractor(args_list=[]):
     trainer.test(model)
 
     return model
-
 
 
 # def find_starting_lr(model):
