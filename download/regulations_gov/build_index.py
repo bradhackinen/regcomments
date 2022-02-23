@@ -39,16 +39,16 @@ def main(args):
         docket_params = {'filter[lastModifiedDate][ge]':args.start_date}
 
         if args.rulemaking_only:
-            docket_params['filter[docketType]']:'Rulemaking'
+            docket_params['filter[docketType]'] = 'Rulemaking'
 
         docket_results = list(api.search('dockets',docket_params,
-                                            pbar_desc='Getting regulations.gov Dockets'))
+                                            pbar_desc='Getting regulations.gov dockets'))
 
         docket_info = [dict(docket_id=result['id'],**result['attributes'])
                             for result in docket_results]
 
         dockets_df = pd.DataFrame(docket_info) \
-                            .drop(['highlightedContent','docketType'],axis=1) \
+                            .drop(['highlightedContent'],axis=1) \
                             .rename(columns={
                                             'lastModifiedDate':'last_modified',
                                             'agencyId':'agency_id',

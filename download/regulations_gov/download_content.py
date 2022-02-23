@@ -105,7 +105,9 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
-    parser.add_argument('--documents',action='store_true',dest='documents')
+    # parser.add_argument('--documents',action='store_true',dest='documents')
+    parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
+    parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
     parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
 
     args = parser.parse_args()

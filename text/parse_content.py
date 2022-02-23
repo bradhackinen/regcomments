@@ -1,5 +1,6 @@
 """
-This script parses raw comment content files using the tika parser.
+This script parses raw comment content files using the tika parser
+(tike parser version 1.26, with Tesseract installed to support OCR)
 """
 
 import os
@@ -16,7 +17,7 @@ import pandas as pd
 
 import regcomments.data.docket_archives as archives
 import regcomments.config as config
-from regcomments.text.utilities import get_raw_pages, alpha_chars, mean_log_likelihood
+from regcomments.text.utilities import get_raw_pages, mean_log_likelihood
 
 
 @contextmanager
@@ -67,210 +68,215 @@ def score_extracted(content_html,min_score,min_line_len=40):
 
 def main(args):
 
-    if args.documents:
-        dir = Path(args.root_dir)/'documents'
-    else:
-        dir = Path(args.root_dir)/'comments'
+    for doctype in ['comments','documents']:
+        if doctype == 'comments' and args.skip_comments:
+            continue
+        elif doctype == 'documents' and args.skip_documents:
+            continue
 
-    if args.test:
-        dir = Path(config.project_dir)/'test'/'text_extraction'
+        dir = Path(args.root_dir)/doctype
 
-    os.makedirs(dir/'parsed', exist_ok=True)
+        if args.test and (doctype == 'comments'):
+            dir = Path(config.project_dir)/'test'/'text_extraction'
 
-    failure_log = dir/'parsed_failed.txt'
+        print(f'\nParsing content for {doctype} in {dir}')
 
-    n_tika = config.tika_n_workers
-    format_order = {format:i for i,format in enumerate(config.format_priority)}
+        os.makedirs(dir/'parsed', exist_ok=True)
 
-    if not args.retry_failed:
-        with open(failure_log,'r') as f:
-            to_skip = {line.split(' ',1)[0] for line in f.readlines()}
-            print(f'Found {len(to_skip)} previously failed content files in {failure_log} (these will be skipped)')
+        failure_log = dir/'parsed_failed.txt'
 
-    n_existing = 0
-    n_parsed = 0
-    n_failed = 0
-    with tika_handler(port=args.port,verbose=args.verbose) as tika_url:
-        for docket_id in archives.list_dockets(dir/'content'):
-            content_file = dir/'content'/f'{docket_id}.zip'
-            parsed_file = dir/'parsed'/f'{docket_id}.zip'
+        n_tika = config.tika_n_workers
+        format_order = {format:i for i,format in enumerate(config.format_priority)}
 
-            if args.overwrite:
-                if os.path.isfile(parsed_file):
-                    os.remove(parsed_file)
+        if not args.retry_failed:
+            with open(failure_log,'r') as f:
+                to_skip = {line.split(' ',1)[0] for line in f.readlines()}
+                print(f'Found {len(to_skip)} previously failed content files in {failure_log} (these will be skipped)')
 
-            try:
-                with ZipFile(content_file, 'r', ZIP_DEFLATED) as content_zip, \
-                        ZipFile(parsed_file, 'a', ZIP_DEFLATED) as parsed_zip:
+        n_existing = 0
+        n_parsed = 0
+        n_failed = 0
+        with tika_handler(port=args.port,verbose=args.verbose) as tika_url:
+            for docket_id in archives.list_dockets(dir/'content'):
+                content_file = dir/'content'/f'{docket_id}.zip'
+                parsed_file = dir/'parsed'/f'{docket_id}.zip'
 
-                    # Only parse the "best" file format, as determined by config.format_priority
+                if args.overwrite:
+                    if os.path.isfile(parsed_file):
+                        os.remove(parsed_file)
 
-                    """
-                    Parse one file format per content_id
-                    """
-                    # Identify formats associated with each content_id
-                    content_formats = {f.rsplit('.',1)[0]:[] for f in content_zip.namelist()}
-                    for f in content_zip.namelist():
-                        content_formats[f.rsplit('.',1)[0]].append(f.rsplit('.',1)[1])
+                try:
+                    with ZipFile(content_file, 'r', ZIP_DEFLATED) as content_zip, \
+                            ZipFile(parsed_file, 'a', ZIP_DEFLATED) as parsed_zip:
 
-                    # Filter out undesirable formats
-                    content_formats = {id:[format for format in formats if format in format_order]
-                                        for id,formats in content_formats.items()}
+                        # Only parse the "best" file format, as determined by config.format_priority
 
-                    # Drop content with no desirable format
-                    content_formats = {k:v for k,v in content_formats.items() if v}
-
-                    # Sort formats into preferred order
-                    content_formats = {id:sorted(formats,key=lambda k: format_order[k])
-                                        for id,formats in content_formats.items()}
-
-                    # Identify content_ids that have already been parsed
-                    existing = {f.rsplit('.',1)[0] for f in parsed_zip.namelist()}
-                    n_existing += len(existing)
-
-                    # Identify remaining content_ids
-                    remaining = [id for id in content_formats.keys() if id not in (existing | to_skip)]
-
-                    # if 'EPA-HQ-OAR-2014-0827-0971-1' in remaining:
-                    #     remaining = ['EPA-HQ-OAR-2014-0827-0971-1','FWS-R9-MB-2008-0032-0071-1']
-                    # else:
-                    #     remaining = []
-
-                    with FuturesSession() as session:
                         """
-                        Parse content asynchronusly:
-                        -Start by loading n_tika jobs
-                        -Then, as jobs are completed:
-                            - Save result
-                            - Add next job (if any remaining)
-                            - If parsing fails, attempt the next file type for that content_id
+                        Parse one file format per content_id
                         """
-                        futures = []
+                        # Identify formats associated with each content_id
+                        content_formats = {f.rsplit('.',1)[0]:[] for f in content_zip.namelist()}
+                        for f in content_zip.namelist():
+                            content_formats[f.rsplit('.',1)[0]].append(f.rsplit('.',1)[1])
 
-                        def start_parsing_format(id,format,pdf_ocr=False):
+                        # Filter out undesirable formats
+                        content_formats = {id:[format for format in formats if format in format_order]
+                                            for id,formats in content_formats.items()}
 
-                            tika_headers = {'X-Tika-OCRpageSeparator':'__page_separator__',
-                                            'X-Tika-PDFextractInlineImages':'false'}
-                            if pdf_ocr:
-                                tika_headers['X-Tika-PDFOcrStrategy'] = 'ocr_only'
-                            else:
-                                tika_headers['X-Tika-PDFOcrStrategy'] = 'no_ocr'
+                        # Drop content with no desirable format
+                        content_formats = {k:v for k,v in content_formats.items() if v}
 
-                            data = content_zip.read(f'{id}.{format}')
+                        # Sort formats into preferred order
+                        content_formats = {id:sorted(formats,key=lambda k: format_order[k])
+                                            for id,formats in content_formats.items()}
 
-                            if id.endswith('0') and format == 'txt':
-                                """
-                                These files are actually snippets of html.
-                                Tika will parse them correctly if we wrap the content in an html tag
-                                """
-                                data = b'<html>'+data + b'</html>'
+                        # Identify content_ids that have already been parsed
+                        existing = {f.rsplit('.',1)[0] for f in parsed_zip.namelist()}
+                        n_existing += len(existing)
 
-                            if format == 'pdf' and not pdf_ocr:
-                                '''
-                                Set a different min score for non-ocr'ed pdfs so
-                                that we can trigger OCR if the score is not great
-                                '''
-                                min_score = args.ocr_pdf_score
+                        # Identify remaining content_ids
+                        remaining = [id for id in content_formats.keys() if id not in (existing | to_skip)]
 
-                            elif format == 'htm' and id.startswith('CMS'):
-                                '''
-                                CMS html comments have a special format that
-                                includes headers and other info at the top.
-                                Skip quality verification.
-                                '''
-                                min_score = 0
+                        # if 'EPA-HQ-OAR-2014-0827-0971-1' in remaining:
+                        #     remaining = ['EPA-HQ-OAR-2014-0827-0971-1','FWS-R9-MB-2008-0032-0071-1']
+                        # else:
+                        #     remaining = []
 
-                            else:
-                                min_score = args.min_score
+                        with FuturesSession() as session:
+                            """
+                            Parse content asynchronusly:
+                            -Start by loading n_tika jobs
+                            -Then, as jobs are completed:
+                                - Save result
+                                - Add next job (if any remaining)
+                                - If parsing fails, attempt the next file type for that content_id
+                            """
+                            futures = []
 
-                            future = session.put(tika_url+'/rmeta/html',data=data,
-                                                 timeout=config.tika_timeout,headers=tika_headers)
+                            def start_parsing_format(id,format,pdf_ocr=False):
 
-                            future.id = id
-                            future.format = format
-                            future.pdf_ocr = pdf_ocr
-                            future.min_score = min_score
+                                tika_headers = {'X-Tika-OCRpageSeparator':'__page_separator__',
+                                                'X-Tika-PDFextractInlineImages':'false'}
+                                if pdf_ocr:
+                                    tika_headers['X-Tika-PDFOcrStrategy'] = 'ocr_only'
+                                else:
+                                    tika_headers['X-Tika-PDFOcrStrategy'] = 'no_ocr'
 
-                            futures.append(future)
+                                data = content_zip.read(f'{id}.{format}')
 
-                            return future
+                                if id.endswith('0') and format == 'txt':
+                                    """
+                                    These files are actually snippets of html.
+                                    Tika will parse them correctly if we wrap the content in an html tag
+                                    """
+                                    data = b'<html>'+data + b'</html>'
 
-                        def finish_parsing_format(future):
-                            response = future.result()
+                                if format == 'pdf' and not pdf_ocr:
+                                    '''
+                                    Set a different min score for non-ocr'ed pdfs so
+                                    that we can trigger OCR if the score is not great
+                                    '''
+                                    min_score = args.ocr_pdf_score
 
-                            if response.status_code != 200:
-                                raise Exception(f'Status code {response.status_code}')
+                                elif format == 'htm' and id.startswith('CMS'):
+                                    '''
+                                    CMS html comments have a special format that
+                                    includes headers and other info at the top.
+                                    Skip quality verification.
+                                    '''
+                                    min_score = 0
 
-                            parsed = response.json()[0]
-                            content_html = parsed['X-TIKA:content']
+                                else:
+                                    min_score = args.min_score
 
-                            if future.min_score < 0:
-                                # Check char bigram score
-                                score_extracted(content_html,future.min_score)
+                                future = session.put(tika_url+'/rmeta/html',data=data,
+                                                     timeout=config.tika_timeout,headers=tika_headers)
 
-                            return content_html
+                                future.id = id
+                                future.format = format
+                                future.pdf_ocr = pdf_ocr
+                                future.min_score = min_score
 
-                        with tqdm(total=len(remaining),desc=f'Parsing {docket_id}',delay=0.01) as pbar:
+                                futures.append(future)
 
-                            # Start initial jobs
-                            for i in range(min(n_tika,len(remaining))):
-                                id = remaining.pop(0)
-                                format = content_formats[id].pop(0)
-                                start_parsing_format(id,format)
+                                return future
 
-                            # Continue parsing as jobs are completed
-                            while remaining or futures:
-                                future = next(as_completed(futures))
-                                id = future.id
+                            def finish_parsing_format(future):
+                                response = future.result()
 
-                                try:
-                                    content_html = finish_parsing_format(future)
+                                if response.status_code != 200:
+                                    raise Exception(f'Status code {response.status_code}')
 
-                                    if id+'.html' not in parsed_zip.namelist():  # Double check file doesn't already exist
-                                        parsed_zip.writestr(id+'.html',content_html)
-                                        n_parsed += 1
-                                    else:
-                                        n_existing += 1
+                                parsed = response.json()[0]
+                                content_html = parsed['X-TIKA:content']
 
-                                    pbar.update()
+                                if future.min_score < 0:
+                                    # Check char bigram score
+                                    score_extracted(content_html,future.min_score)
 
-                                except Exception as e:
+                                return content_html
 
-                                    if future.format == 'pdf' and not future.pdf_ocr:
-                                        # Try PDF again, this time with OCR!
-                                        print(f'Retrying {id} with OCR ({e})')
-                                        start_parsing_format(id,'pdf',pdf_ocr=True)
+                            with tqdm(total=len(remaining),desc=f'Parsing {docket_id}',delay=0.01) as pbar:
 
-                                    elif content_formats[id]:
-                                        # Attempt parsing the next format
-                                        format = content_formats[id].pop(0)
-                                        start_parsing_format(id,format)
-
-                                    else:
-                                        print(f'Parsing {id} failed ({e})')
-
-                                        # Record failure in the log
-                                        with open(failure_log,'a') as f:
-                                            f.write(f'\n{id} {e}')
-
-                                        n_failed += 1
-                                        pbar.update()
-
-                                futures.remove(future)
-
-                                # Start a new job
-                                if remaining and len(futures) < n_tika:
+                                # Start initial jobs
+                                for i in range(min(n_tika,len(remaining))):
                                     id = remaining.pop(0)
                                     format = content_formats[id].pop(0)
                                     start_parsing_format(id,format)
 
-            except BadZipFile:
-                # If a zipfile is currently being written by the content downloader,
-                # it will raise a BadZipFile error. Skip docket and continue.
-                print(f'BadZipFile: {docket_id}')
+                                # Continue parsing as jobs are completed
+                                while remaining or futures:
+                                    future = next(as_completed(futures))
+                                    id = future.id
 
-    print(f'Found {n_existing} existing content files')
-    print(f'Parsed {n_parsed} new content files ({n_failed} failed)')
+                                    try:
+                                        content_html = finish_parsing_format(future)
+
+                                        if id+'.html' not in parsed_zip.namelist():  # Double check file doesn't already exist
+                                            parsed_zip.writestr(id+'.html',content_html)
+                                            n_parsed += 1
+                                        else:
+                                            n_existing += 1
+
+                                        pbar.update()
+
+                                    except Exception as e:
+
+                                        if future.format == 'pdf' and not future.pdf_ocr:
+                                            # Try PDF again, this time with OCR!
+                                            print(f'Retrying {id} with OCR ({e})')
+                                            start_parsing_format(id,'pdf',pdf_ocr=True)
+
+                                        elif content_formats[id]:
+                                            # Attempt parsing the next format
+                                            format = content_formats[id].pop(0)
+                                            start_parsing_format(id,format)
+
+                                        else:
+                                            print(f'Parsing {id} failed ({e})')
+
+                                            # Record failure in the log
+                                            with open(failure_log,'a') as f:
+                                                f.write(f'\n{id} {e}')
+
+                                            n_failed += 1
+                                            pbar.update()
+
+                                    futures.remove(future)
+
+                                    # Start a new job
+                                    if remaining and len(futures) < n_tika:
+                                        id = remaining.pop(0)
+                                        format = content_formats[id].pop(0)
+                                        start_parsing_format(id,format)
+
+                except BadZipFile:
+                    # If a zipfile is currently being written by the content downloader,
+                    # it will raise a BadZipFile error. Skip docket and continue.
+                    print(f'BadZipFile: {docket_id}')
+
+        print(f'Found {n_existing} existing content files')
+        print(f'Parsed {n_parsed} new content files ({n_failed} failed)')
 
 
 if __name__ == "__main__":
@@ -281,7 +287,9 @@ if __name__ == "__main__":
     parser.add_argument('--verbose',action='store_true',dest='verbose')
     parser.add_argument('--overwrite',action='store_true',dest='overwrite')
     parser.add_argument('--retry_failed',action='store_true',dest='retry_failed')
-    parser.add_argument('--documents',action='store_true',dest='documents')
+    # parser.add_argument('--documents',action='store_true',dest='documents')
+    parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
+    parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
     parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
     parser.add_argument('--port',type=int,default=config.tika_server_port)
     parser.add_argument('--min_score',type=float,default=-7)

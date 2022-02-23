@@ -103,6 +103,31 @@ class API_request_handler:
             s.mount('https://', HTTPAdapter(max_retries=Retry(total=5, backoff_factor=0.5)))
             try:
                 response = s.get(url, params=params, timeout=self._TIMEOUT)
+
+                if response.status_code == 200:
+                    return response
+
+                elif response.status_code == 429:
+                    # API rate limit hit. Keys may have already been used before starting this script.
+                    print(f'429 TOO MANY REQUESTS: waiting {self._TOO_MANY_REQUESTS_WAIT_TIME/60:.1f} min to retry')
+                    self._wait(self._TOO_MANY_REQUESTS_WAIT_TIME)
+
+                    # Restart retry count with recursive call
+                    return self._get_with_key(url,params)
+
+                elif response.status_code == 403:
+                    print(f'403 INVALID API KEY: Dropping key {key}')
+                    del self.key_use_times[key]
+                    if self.key_use_times:
+                        print(f'{len(self.key_use_times)} keys remaining')
+                    else:
+                        raise RuntimeError('No valid keys remaining')
+
+                else:
+                    if i < self._MAX_RETRIES:
+                        print(f'ERROR {response.status_code}: waiting {self._RETRY_TIME} seconds to retry')
+                        self._wait(self._RETRY_TIME)
+
             except Timeout:
                 if i < self._MAX_RETRIES:
                     print(f'408 REQUEST TIMEOUT: waiting {self._RETRY_TIME} seconds to retry')
@@ -114,30 +139,6 @@ class API_request_handler:
                     print(f'503 CONNECTION ERROR: waiting {self._RETRY_TIME} seconds to retry')
                     self._wait(self._RETRY_TIME)
                     continue
-
-            if response.status_code == 200:
-                return response
-
-            elif response.status_code == 429:
-                # API rate limit hit. Keys may have already been used before starting this script.
-                print(f'429 TOO MANY REQUESTS: waiting {self._TOO_MANY_REQUESTS_WAIT_TIME/60:.1f} min to retry')
-                self._wait(self._TOO_MANY_REQUESTS_WAIT_TIME)
-
-                # Restart retry count with recursive call
-                return self._get_with_key(url,params)
-
-            elif response.status_code == 403:
-                print(f'403 INVALID API KEY: Dropping key {key}')
-                del self.key_use_times[key]
-                if self.key_use_times:
-                    print(f'{len(self.key_use_times)} keys remaining')
-                else:
-                    raise RuntimeError('No valid keys remaining')
-
-            else:
-                if i < self._MAX_RETRIES:
-                    print(f'ERROR {response.status_code}: waiting {self._RETRY_TIME} seconds to retry')
-                    self._wait(self._RETRY_TIME)
 
         raise ConnectionError(f'\nGet failed for:\n\t{url=}\n\t{params=}\n\t{self._MAX_RETRIES=}\n\t{self._RETRY_TIME=}')
 

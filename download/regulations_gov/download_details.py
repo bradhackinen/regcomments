@@ -12,18 +12,20 @@ import regcomments.data.docket_archives as archives
 import regcomments.config as config
 
 
-def main(args):
+def download_details(doc_type,args):
     """
     Download details for comments or documents in index (args.index_file)
     """
-    if args.documents:
+    if doc_type.startswith('document'):
         doc_type = 'document'
         dir = Path(args.root_dir)/'documents'
         id_col = 'document_id'
-    else:
+    elif doc_type.startswith('comment'):
         doc_type = 'comment'
         dir = Path(args.root_dir)/'comments'
         id_col = 'comment_id'
+    else:
+        raise ValueError(f'Unkown doc_type "{doc_type}"')
 
     api = API_request_handler()
 
@@ -105,12 +107,21 @@ def main(args):
                     pbar.update()
 
 
+def main(args):
+    if not args.skip_documents:
+        download_details('documents',args)
+    if not args.skip_comments:
+        download_details('comments',args)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--documents',action='store_true',dest='documents')
     parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
     parser.add_argument('--index_file',type=str)
+    parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
+    parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
 
     args = parser.parse_args()
 
