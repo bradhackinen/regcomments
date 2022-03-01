@@ -18,7 +18,7 @@ for c in ['NYT','Encycl','Brown','Web','Usenet']:
 bigrams_df['f'] = bigrams_df[['NYT','Encycl','Brown','Web','Usenet']].mean(axis=1)
 bigrams_df['log_f'] = np.log(bigrams_df['f'])
 
-bigrams_df.describe()
+# bigrams_df.describe()
 
 bigram_scores = {a+b:s for a,b,s in bigrams_df[['Pred','Succ','log_f']].values}
 

@@ -13,11 +13,16 @@ _RETRY_TIME = 10
 _MAX_RETRIES = 3
 
 
-def main(args):
-    if args.documents:
-        dir = Path(args.root_dir)/'documents'
+def download_content(doc_type,args):
+
+    if doc_type.startswith('document'):
+        doc_type = 'document'
+        dir = Path(config.data_dir)/'regulations_gov'/'documents'
+    elif doc_type.startswith('comment'):
+        doc_type = 'comment'
+        dir = Path(config.data_dir)/'regulations_gov'/'comments'
     else:
-        dir = Path(args.root_dir)/'comments'
+        raise ValueError(f'Unkown doc_type "{doc_type}"')
 
     n_existing = 0
     n_downloaded = 0
@@ -66,7 +71,7 @@ def main(args):
                                     if save_name not in existing:
                                         download_list.append({'url':url,'save_name':save_name})
 
-                for download in tqdm(download_list,desc=f'Downloading content for {docket_id}',delay=0.01):
+                for download in tqdm(download_list,desc=f'Downloading {doc_type} content for {docket_id}',delay=0.01):
                     sleep(config.api_delay)
                     for attempt in range(_MAX_RETRIES):
                         try:
@@ -98,8 +103,15 @@ def main(args):
             # it will raise a BadZipFile error. Skip docket and continue.
             print(f'BadZipFile: {docket_id}')
 
-    print(f'Found {n_existing} existing content files')
-    print(f'Downloaded {n_downloaded} content files ({n_failed} downloads failed)')
+    print(f'Found {n_existing} existing {doc_type} content files')
+    print(f'Downloaded {n_downloaded} {doc_type} content files ({n_failed} downloads failed)')
+
+
+def main(args):
+    if not args.skip_documents:
+        download_content('documents',args)
+    if not args.skip_comments:
+        download_content('comments',args)
 
 
 if __name__ == "__main__":
@@ -108,7 +120,7 @@ if __name__ == "__main__":
     # parser.add_argument('--documents',action='store_true',dest='documents')
     parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
     parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
-    parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
+    # parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
 
     args = parser.parse_args()
 

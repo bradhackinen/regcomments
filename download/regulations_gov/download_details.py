@@ -18,21 +18,18 @@ def download_details(doc_type,args):
     """
     if doc_type.startswith('document'):
         doc_type = 'document'
-        dir = Path(args.root_dir)/'documents'
+        dir = Path(config.data_dir)/'regulations_gov'/'documents'
         id_col = 'document_id'
     elif doc_type.startswith('comment'):
         doc_type = 'comment'
-        dir = Path(args.root_dir)/'comments'
+        dir = Path(config.data_dir)/'regulations_gov'/'comments'
         id_col = 'comment_id'
     else:
         raise ValueError(f'Unkown doc_type "{doc_type}"')
 
     api = API_request_handler()
 
-    if args.index_file:
-        index_file = args.index_file
-    else:
-        index_file = Path(args.root_dir)/f'{doc_type}_index.csv'
+    index_file = Path(config.data_dir)/'regulations_gov'/f'{doc_type}_index.csv'
 
     print(f'Loading {doc_type} index {index_file}')
     index_df = pd.read_csv(index_file,usecols=[id_col,'agency_id','docket_id'])
@@ -118,8 +115,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--documents',action='store_true',dest='documents')
-    parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
-    parser.add_argument('--index_file',type=str)
     parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
     parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
 

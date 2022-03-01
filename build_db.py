@@ -1,16 +1,3 @@
-"""
-The script builds corpus as a SQLite database
-
-Tables:
-- paragraphs
-- comments
-
-
--corpus.txt: Contains all unique paragraphs in the docket, with one paragraph per line
--index.csv: A table identifying the paragraphs in each comment_id
-
-"""
-
 import os
 import argparse
 from pathlib import Path
@@ -20,13 +7,11 @@ import pandas as pd
 from msgpack import loads
 from inflection import underscore
 import sqlite3
-import torch
+from datetime import datetime
 
-# import vminhash
-import regcomments
 import regcomments.data.docket_archives as archives
 import regcomments.config as config
-# from regcomments.text.utilities import fingerprint, paragraphs_html_to_df
+from regcomments.text.utilities import paragraphs_html_to_df
 
 
 def initialize_db(db_file):
@@ -101,7 +86,7 @@ def add_dockets(db):
     ''')
 
     # Build dockets table
-    dockets_df = pd.read_csv(Path(args.root_dir)/'docket_index.csv')
+    dockets_df = pd.read_csv(Path(config.data_dir)/'regulations_gov'/'docket_index.csv')
     # print(dockets_df)
     dockets_df = dockets_df[['docket_id','agency_id','docket_type','title']]
     db.executemany('INSERT INTO dockets VALUES (?,?,?,?)',dockets_df.values)
@@ -125,7 +110,7 @@ def add_documents(db):
     ''')
 
     # Build documents table
-    dir = Path(args.root_dir)/'documents'/'details'
+    dir = Path(config.data_dir)/'regulations_gov'/'documents'/'details'
     for docket_id in tqdm(archives.list_dockets(dir),desc='Building documents table'):
         for _,f,bytes in archives.iter_docket_files(dir,docket_id):
             details = loads(bytes)
@@ -159,7 +144,7 @@ def add_comments(db):
     ''')
 
     # Build comments table
-    dir = Path(args.root_dir)/'comments'/'details'
+    dir = Path(config.data_dir)/'regulations_gov'/'comments'/'details'
     for docket_id in tqdm(archives.list_dockets(dir),desc='Building comments table'):
         for _,f,bytes in archives.iter_docket_files(dir,docket_id):
             details = loads(bytes)
@@ -203,7 +188,7 @@ def add_comment_paragraphs(db):
     ''')
 
     # Build paragraphs table
-    dir = Path(args.root_dir)/'comments'/'paragraphs'
+    dir = Path(config.data_dir)/'regulations_gov'/'comments'/'paragraphs'
     for docket_id in tqdm(archives.list_dockets(dir),desc='Building paragraph tables'):
         paragraphs_archive = dir/f'{docket_id}.zip'
 
@@ -235,50 +220,32 @@ def add_comment_paragraphs(db):
     print(f'Database now contains {n_comment_paragraphs} comment paragraphs ({n_paragraphs} unique),')
 
 
-def add_orgs(db):
-
-    db.execute('''
-        CREATE TABLE comment_orgs
-            (
-                comment_id INT PRIMARY KEY,
-                org_string TEXT,
-                entropy FLOAT,
-            )
-    ''')
-
-    comments_df = regcomments.get_query('SELECT comment_id from comments')
-
-    print(f'Loading extractor model from {args.load_model_from}')
-    extractor = torch.load(args.load_model_from)
-    extractor.__dict__.update(config.org_extractor_args)
-    extractor.to(args.device)
-
-    for result in extractor.extract(comments_df['comment_id'].values(),get_entropy=True):
-        db.execute('INSERT INTO comments VALUES (?,?,?)',(result['comment_id'],result['org_string'],result['entropy']))
-
-
 def main(args):
 
     db_file = Path(config.db_dir) / 'regcomments.db'
 
     os.makedirs(Path(config.db_dir), exist_ok=True)
 
-    if os.path.exists(db_file):
-        if args.overwrite_all:
-            os.remove(db_file)
-            # Initialize new corpus database (wiping out any existing version)
-            db_connection,db = initialize_db(db_file)
-        else:
-            db_connection = sqlite3.connect(db_file)
-            db = db_connection.cursor()
-    else:
-        db_connection,db = initialize_db(db_file)
+    if os.path.isfile(db_file):
+        # Rename existing db to create a backup
+        backup_file = Path(config.db_dir) / f"regcomments_{datetime.today().strftime('%Y-%m-%d')}.db"
+        print(f'Backing up existing db file as {backup_file}')
+        os.rename(db_file,backup_file)
+
+    # Initialize new corpus database
+    db_connection,db = initialize_db(db_file)
 
     add_dockets(db)
-    add_documents(db)
-    add_comments(db)
-    add_comment_paragraphs(db)
+    db_connection.commit()
 
+    add_documents(db)
+    db_connection.commit()
+
+    add_comments(db)
+    db_connection.commit()
+
+    add_comment_paragraphs(db)
+    db_connection.commit()
 
 
 if __name__ == "__main__":
@@ -286,35 +253,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     # parser.add_argument('--test',action='store_true',dest='test')
-    parser.add_argument('--overwrite_all',action='store_true',dest='overwrite_all')
+    # parser.add_argument('--skip_db_backup',action='store_true',dest='skip_db_backup')
     # parser.add_argument('--similarity_threshold',type=float,default=0.9)
-    parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
+    # parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
 
     args = parser.parse_args()
 
     main(args)
-
-# else:
-#     # Test code for interactive debugging
-#     docket_id = 'EPA-HQ-OPPT-2004-0111'
-#
-#     dir = Path(config.project_dir)/'test'/'text_extraction'
-#     docket_dir = dir/'corpus'/docket_id
-#     paragraphs_file = dir/'paragraphs'/f'{docket_id}.zip'
-#     f = 'EPA-HQ-OPPT-2004-0111-0029-1.html'
-#
-#     with ZipFile(paragraphs_file, 'r', ZIP_DEFLATED) as paragraphs_zip:
-#         for f in paragraphs_zip.namelist():
-#             paragraphs_html = paragraphs_zip.read(f)
-#
-#             paragraphs_df = paragraphs_html_to_df(paragraphs_html)
-#
-#             body_df = paragraphs_df[paragraphs_df['label'] == 'body'][['text']].copy()
-#
-#             body_df['text'] = [re.sub(r'\s+',' ',s).strip() for s in body_df['text']]
-#
-#             df = body_df[body_df['text'].str.contains('clarify')]
-#
-#             if len(df):
-#                 print(f)
-#                 print(df['text'].values[0])

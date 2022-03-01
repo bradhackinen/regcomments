@@ -228,13 +228,10 @@ def detect_paragraphs(pages):
 
 def main(args):
 
-    if args.documents:
-        dir = Path(args.root_dir)/'documents'
-    else:
-        dir = Path(args.root_dir)/'comments'
-
-    if args.test:
+    if args.__dict__.get('test',False):
         dir = Path(config.project_dir)/'test'/'text_extraction'
+    else:
+        dir = Path(config.data_dir)/'regulations_gov'/'comments'
 
     os.makedirs(dir/'paragraphs', exist_ok=True)
 
@@ -245,7 +242,7 @@ def main(args):
         parsed_file = dir/'parsed'/f'{docket_id}.zip'
         paragraphs_file = dir/'paragraphs'/f'{docket_id}.zip'
 
-        if args.overwrite:
+        if args.replace_paragraphs:
             if os.path.isfile(paragraphs_file):
                 os.remove(paragraphs_file)
 
@@ -295,28 +292,28 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--test',action='store_true',dest='test')
-    parser.add_argument('--overwrite',action='store_true',dest='overwrite')
-    parser.add_argument('--documents',action='store_true',dest='documents')
-    parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
+    parser.add_argument('--replace_paragraphs',action='store_true',dest='replace_paragraphs')
+    # parser.add_argument('--documents',action='store_true',dest='documents')
+    # parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
 
     args = parser.parse_args()
 
     main(args)
 
 
-else:
-    # Test code for interactive debugging
-    # docket_id = 'format_sample'
-    docket_id = 'SSA-2008-0015'
-    content_id = 'SSA-2008-0015-0005-0'
-    # content_id = 'DOT-OST-1998-4043-0068-1'
-    # content_id = 'CMS-2015-0033-0418-1'
-
-    dir = Path(config.project_dir)/'test'/'text_extraction'
-    parsed_file = dir/'parsed'/f'{docket_id}.zip'
-    paragraphs_file = dir/'paragraphs'/f'{docket_id}.zip'
-
-    with ZipFile(parsed_file, 'r', ZIP_DEFLATED) as parsed_zip:
-        content_html = parsed_zip.read(f'{content_id}.html')
-        pages = list(unique_texts(get_raw_pages(content_html)))
-        paragraphs_df = detect_paragraphs(pages)
+# else:
+    # # Test code for interactive debugging
+    # # docket_id = 'format_sample'
+    # docket_id = 'SSA-2008-0015'
+    # content_id = 'SSA-2008-0015-0005-0'
+    # # content_id = 'DOT-OST-1998-4043-0068-1'
+    # # content_id = 'CMS-2015-0033-0418-1'
+    #
+    # dir = Path(config.project_dir)/'test'/'text_extraction'
+    # parsed_file = dir/'parsed'/f'{docket_id}.zip'
+    # paragraphs_file = dir/'paragraphs'/f'{docket_id}.zip'
+    #
+    # with ZipFile(parsed_file, 'r', ZIP_DEFLATED) as parsed_zip:
+    #     content_html = parsed_zip.read(f'{content_id}.html')
+    #     pages = list(unique_texts(get_raw_pages(content_html)))
+    #     paragraphs_df = detect_paragraphs(pages)
