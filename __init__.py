@@ -2,16 +2,15 @@ from pathlib import Path
 from regcomments import config
 import sqlite3
 import pandas as pd
+from inflection import underscore
 
 db_connection = sqlite3.connect(str(Path(config.db_dir) / 'regcomments.db'))
 
-# def get_query(query,params=None):
-#
-#     db_connection = sqlite3.connect(str(Path(config.db_dir) / 'regcomments.db'))
-#     db_cursor = db_connection.cursor()
-#
-#     return db_cursor.execute(query,params).fetchall()
-#
+db_comment_fields = set(['comment_id','docket_id','document_id','count'] \
+                            + [underscore(f) for f in config.optional_db_comment_fields])
+
+db_document_fields = set(['document_id','docket_id','frdoc_number'] \
+                            + [underscore(f) for f in config.optional_db_document_fields])
 
 
 def get_query_dict(query,params=None):
@@ -28,22 +27,51 @@ def get_query_df(query,params=None):
 
 
 def get_comments_df(comment_ids=None,
-                    fields=['comment_id','docket_id','document_id','count']
-                    ):
+                    fields=['comment_id','docket_id','document_id','count']):
+
+    invalid_fields = sorted(set(fields) - db_comment_fields)
+    if invalid_fields:
+        raise ValueError(f'Cannot get invalid comment fields: {invalid_fields}')
 
     if comment_ids is None:
         query = f'''
-                SELECT ({','.join(['?']*len(fields))})
+                SELECT {', '.join(fields)}
                 FROM comments
                 '''
-        params = [f"{c}" for c in fields]
+        params = None
+
     else:
         query = f'''
-                SELECT ({','.join(['?']*len(fields))})
+                SELECT {', '.join(fields)}
                 FROM comments
                 WHERE comment_id IN ({','.join(['?']*len(comment_ids))})
                 '''
-        params = [f"{c}" for c in fields + comment_ids]
+        params = [f"{c}" for c in comment_ids]
+
+    return get_query_df(query,params)
+
+
+def get_documents_df(document_ids=None,
+                        fields=['document_id','docket_id','frdoc_number']):
+
+    invalid_fields = sorted(set(fields) - db_document_fields)
+    if invalid_fields:
+        raise ValueError(f'Cannot get invalid document fields: {invalid_fields}')
+
+    if document_ids is None:
+        query = f'''
+                SELECT {', '.join(fields)}
+                FROM documents
+                '''
+        params = None
+
+    else:
+        query = f'''
+                SELECT {', '.join(fields)}
+                FROM documents
+                WHERE document_id IN ({','.join(['?']*len(document_ids))})
+                '''
+        params = [f"{c}" for c in document_ids]
 
     return get_query_df(query,params)
 
@@ -63,7 +91,3 @@ def get_comment_paragraphs_df(comment_ids):
     params = [f"{c}" for c in comment_ids]
 
     return get_query_df(query,params)
-
-
-
-# get_comment_paragraphs(['FDA-2013-N-0461-1447','FDA-2013-N-0461-0550'])
