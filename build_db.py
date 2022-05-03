@@ -5,7 +5,7 @@ from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
 from tqdm import tqdm
 import pandas as pd
 from msgpack import loads
-from inflection import underscore
+from inflection import underscore, camelize
 import sqlite3
 from datetime import datetime
 
@@ -104,7 +104,7 @@ def add_documents(db):
                 docket_id STRING NOT NULL,
                 frdoc_number STRING,
                 ''' \
-                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.db_document_fields) \
+                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.optional_db_document_fields) \
                 + '''
             )
     ''')
@@ -120,7 +120,7 @@ def add_documents(db):
             frdoc_number = attributes.get('frDocNum',None)
 
             row = [document_id, docket_id, frdoc_number] \
-                + [attributes.get(f,None) for f in config.db_document_fields]
+                + [attributes.get(camelize(f),None) for f in config.optional_db_document_fields]
 
             db.execute(f"INSERT INTO documents VALUES ({','.join(['?']*len(row))})",row)
 
@@ -138,7 +138,7 @@ def add_comments(db):
                 document_id STRING,
                 count INT NOT NULL,
                 ''' \
-                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.db_comment_fields) \
+                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.optional_db_comment_fields) \
                 + '''
             )
     ''')
@@ -155,7 +155,7 @@ def add_comments(db):
             count = 1 + (attributes.get('duplicateComments',0) or 0)
 
             row = [comment_id, docket_id, document_id, count] \
-                + [attributes.get(f,None) for f in config.db_comment_fields]
+                + [attributes.get(camelize(f),None) for f in config.optional_db_comment_fields]
 
             db.execute(f"INSERT INTO comments VALUES ({','.join(['?']*len(row))})",row)
 
