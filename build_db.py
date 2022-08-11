@@ -78,10 +78,10 @@ def add_dockets(db):
     db.execute('''
         CREATE TABLE dockets
             (
-                docket_id STRING NOT NULL PRIMARY KEY,
-                agency_id STRING NOT NULL,
-                docket_type STRING NOT NULL,
-                title STRING
+                    docket_id TEXT NOT NULL PRIMARY KEY,
+                agency_id TEXT NOT NULL,
+                docket_type TEXT NOT NULL,
+                title TEXT
             )
     ''')
 
@@ -100,9 +100,9 @@ def add_documents(db):
     db.execute('''
         CREATE TABLE documents
             (
-                document_id STRING NOT NULL PRIMARY KEY,
-                docket_id STRING NOT NULL,
-                frdoc_number STRING,
+                document_id TEXT NOT NULL PRIMARY KEY,
+                docket_id TEXT NOT NULL,
+                frdoc_number TEXT,
                 ''' \
                 + '\n,'.join(f'{underscore(f)} TEXT' for f in config.optional_db_document_fields) \
                 + '''
@@ -133,9 +133,9 @@ def add_comments(db):
     db.execute('''
         CREATE TABLE comments
             (
-                comment_id STRING NOT NULL PRIMARY KEY,
-                docket_id STRING NOT NULL,
-                document_id STRING,
+                comment_id TEXT NOT NULL PRIMARY KEY,
+                docket_id TEXT NOT NULL,
+                document_id TEXT,
                 count INT NOT NULL,
                 ''' \
                 + '\n,'.join(f'{underscore(f)} TEXT' for f in config.optional_db_comment_fields) \
