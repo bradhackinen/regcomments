@@ -225,22 +225,22 @@ def detect_paragraphs(pages):
 
     return paragraphs_df
 
+def label_comment_paragraphs(source,args):
 
-def main(args):
+    parsed_dir = Path(config.parsed_dir)/source/'comments'
+    paragraphs_dir = Path(config.paragraphs_dir)/source/'comments'
 
     if args.__dict__.get('test',False):
-        dir = Path(config.project_dir)/'test'/'text_extraction'
-    else:
-        dir = Path(config.data_dir)/'regulations_gov'/'comments'
+        parsed_dir = Path(config.project_dir)/'test'/'text_extraction'
 
-    os.makedirs(dir/'paragraphs', exist_ok=True)
+    os.makedirs(paragraphs_dir, exist_ok=True)
 
     n_existing = 0
     n_extracted = 0
     n_failed = 0
-    for docket_id in archives.list_dockets(dir/'parsed'):
-        parsed_file = dir/'parsed'/f'{docket_id}.zip'
-        paragraphs_file = dir/'paragraphs'/f'{docket_id}.zip'
+    for docket_id in archives.list_dockets(parsed_dir):
+        parsed_file = parsed_dir/f'{docket_id}.zip'
+        paragraphs_file = paragraphs_dir/f'{docket_id}.zip'
 
         if args.replace_paragraphs:
             if os.path.isfile(paragraphs_file):
@@ -287,14 +287,18 @@ def main(args):
     print(f'Created {n_extracted} new paragraphs files ({n_failed} failed)')
 
 
+def main(args):
+    for source in args.sources:
+        label_comment_paragraphs(source,args)
+
+
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--test',action='store_true',dest='test')
     parser.add_argument('--replace_paragraphs',action='store_true',dest='replace_paragraphs')
-    # parser.add_argument('--documents',action='store_true',dest='documents')
-    # parser.add_argument('--root_dir',type=str,default=str(Path(config.data_dir)/'regulations_gov'))
+    parser.add_argument('--sources',type=str,nargs='*',default=['regulations_gov','sec'])
 
     args = parser.parse_args()
 

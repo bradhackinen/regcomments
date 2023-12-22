@@ -1,0 +1,91 @@
+---
+title: "`regcomments` Database Summary"
+execute:
+  echo: false
+  warning: false
+jupyter: stats
+---
+
+```{python}
+import pandas as pd
+import sqlite3
+import matplotlib.pyplot as plt
+
+from regcomments import config
+
+db = sqlite3.connect(config.db_file)
+```
+
+
+## Tables
+
+```{python}
+
+tables = [r[0] for r in db.execute('SELECT name FROM sqlite_master WHERE type=="table"').fetchall()]
+
+table_stats = []
+
+for table in tables:
+   
+    cursor = db.execute(f'SELECT * from {table}')
+    fields = reversed([tr[0] for tr in cursor.description])
+
+    counts = []
+    for field in fields:
+        count = db.execute(f'SELECT COUNT({field}) FROM {table} WHERE {field} IS NOT NULL').fetchone()[0]
+        counts.append(dict(field=field,count=count))
+
+    table_stats.append(dict(table=table,counts=counts))
+
+```
+
+```{python}
+
+height_ratios = [len(table['counts']) for table in table_stats]
+
+fig,axes = plt.subplots(len(table_stats),figsize=(4,10),sharex=True,dpi=100,
+                        gridspec_kw={'height_ratios':height_ratios})
+
+
+for i,table in enumerate(table_stats):
+    ax = axes[i]
+    counts_df = pd.DataFrame(table['counts'])
+  
+    (counts_df
+            .assign(coverage=lambda df: df['count']/df['count'].max())
+            .plot.barh(x='field',y='coverage',ax=ax))
+
+    ax.set_title(f'{table["table"]}: {counts_df["count"].max():,} rows')
+    ax.get_legend().remove()
+    ax.set_xlim([0,1])
+
+fig.tight_layout()
+
+```
+
+
+# Comment Data Coverage
+
+```{python}
+comment_data_counts = []
+for data in ['paragraphs','org_extraction','org_strings']:
+    count = db.execute(f'SELECT COUNT(DISTINCT(comment_id)) FROM comment_{data}').fetchone()[0]
+    comment_data_counts.append(dict(data=data,count=count))
+```
+
+```{python}
+
+fig,ax = plt.subplots(1,figsize=(4,4),sharex=True,dpi=100)
+
+counts_df = pd.DataFrame(comment_data_counts)
+
+n_comments = db.execute(f'SELECT COUNT(comment_id) FROM comments').fetchone()[0]
+
+(counts_df
+        .assign(coverage=lambda df: df['count']/n_comments)
+        .plot.barh(x='data',y='coverage',ax=ax))
+
+# ax.set_title(f'{table["table"]}: {counts_df["count"].max():,} rows')
+ax.get_legend().remove()
+```
+

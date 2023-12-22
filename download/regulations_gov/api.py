@@ -16,7 +16,7 @@ from tqdm import tqdm
 import regcomments.config as config
 
 
-class API_request_handler:
+class API_request_handler():
     _document_url = 'https://api.regulations.gov/v4/documents'
     _comment_url = 'https://api.regulations.gov/v4/comments'
     _docket_url = 'https://api.regulations.gov/v4/dockets'
@@ -29,8 +29,8 @@ class API_request_handler:
     _TOO_MANY_REQUESTS_WAIT_TIME = 10*60
 
     _TIMEOUT = 12 #Seconds till request timesout
-    _MAX_RETRIES = 0
-    _RETRY_TIME = 10
+    _MAX_RETRIES = 3
+    _RETRY_TIME = 60
 
     #Get API keys from config file
     def __init__(self, keys=None, api_delay=None,show_pbar=True):
@@ -124,19 +124,22 @@ class API_request_handler:
                         raise RuntimeError('No valid keys remaining')
 
                 else:
+                    print(f'ERROR {response.status_code} ({self._MAX_RETRIES-i} retries remaining.)')
                     if i < self._MAX_RETRIES:
-                        print(f'ERROR {response.status_code}: waiting {self._RETRY_TIME} seconds to retry')
+                        print(f'Waiting {self._RETRY_TIME} seconds to retry')
                         self._wait(self._RETRY_TIME)
 
             except Timeout:
+                print(f'408 REQUEST TIMEOUT: waiting ({self._MAX_RETRIES-i} retries remaining.)')
                 if i < self._MAX_RETRIES:
-                    print(f'408 REQUEST TIMEOUT: waiting {self._RETRY_TIME} seconds to retry')
+                    print(f'Waiting {self._RETRY_TIME} seconds to retry')
                     self._wait(self._RETRY_TIME)
                     continue
 
             except ConnectionError:
+                print(f'503 CONNECTION ERROR: waiting ({self._MAX_RETRIES-i} retries remaining.)')
                 if i < self._MAX_RETRIES:
-                    print(f'503 CONNECTION ERROR: waiting {self._RETRY_TIME} seconds to retry')
+                    print(f'Waiting {self._RETRY_TIME} seconds to retry')
                     self._wait(self._RETRY_TIME)
                     continue
 

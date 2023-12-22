@@ -14,15 +14,6 @@ import regcomments.config as config
 from regcomments.text.utilities import paragraphs_html_to_df
 
 
-def initialize_db(db_file):
-    db_connection = sqlite3.connect(db_file)
-    # db_connection.isolation_level = "DEFERRED"
-    db = db_connection.cursor()
-
-    db.execute('pragma foreign_keys = 1')
-
-    return db_connection,db
-
 
 def get_paragraphs(paragraphs_archive):
 
@@ -73,12 +64,13 @@ def get_paragraphs(paragraphs_archive):
             return None,None
 
 
-def add_dockets(db):
+def add_dockets(db,source):
 
     db.execute('''
-        CREATE TABLE dockets
+        CREATE TABLE IF NOT EXISTS dockets
             (
-                    docket_id TEXT NOT NULL PRIMARY KEY,
+                docket_id TEXT NOT NULL PRIMARY KEY,
+                source TEXT NOT NULL,
                 agency_id TEXT NOT NULL,
                 docket_type TEXT NOT NULL,
                 title TEXT
@@ -86,87 +78,169 @@ def add_dockets(db):
     ''')
 
     # Build dockets table
-    dockets_df = pd.read_csv(Path(config.data_dir)/'regulations_gov'/'docket_index.csv')
-    # print(dockets_df)
-    dockets_df = dockets_df[['docket_id','agency_id','docket_type','title']]
+    dockets_df = (pd.read_csv(Path(config.index_dir)/source/'dockets.csv')
+                        .assign(source=source))
+    print(dockets_df)
+    dockets_df = dockets_df[['docket_id','source','agency_id','docket_type','title']]
     db.executemany('INSERT INTO dockets VALUES (?,?,?,?)',dockets_df.values)
+
+    db.commit()
 
     n_dockets = db.execute('SELECT COUNT(*) FROM dockets').fetchall()[0][0]
     print(f'Database now contains {n_dockets} docket records')
 
 
-def add_documents(db):
+def get_attribute(attributes,field):
+    """Gets an attribute by field name, converting to camelcase if necessary"""
+    return attributes.get(field,attributes.get(camelize(field,False),None))
+
+
+def add_documents(db,source):
 
     db.execute('''
-        CREATE TABLE documents
+        CREATE TABLE IF NOT EXISTS documents
             (
                 document_id TEXT NOT NULL PRIMARY KEY,
+                source TEXT NOT NULL,
                 docket_id TEXT NOT NULL,
                 frdoc_number TEXT,
                 ''' \
-                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.optional_db_document_fields) \
+                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.db_document_fields) \
                 + '''
             )
     ''')
 
+    db.execute('''
+        CREATE TABLE IF NOT EXISTS comment_org_extraction
+            (
+                comment_id TEXT NOT NULL,
+                n_org_strings INT NOT NULL,
+                total_entropy REAL,
+                from_manual INT NOT NULL,
+                FOREIGN KEY(comment_id) REFERENCES comments
+            )
+    ''')
+
+
     # Build documents table
-    dir = Path(config.data_dir)/'regulations_gov'/'documents'/'details'
-    for docket_id in tqdm(archives.list_dockets(dir),desc='Building documents table'):
-        for _,f,bytes in archives.iter_docket_files(dir,docket_id):
-            details = loads(bytes)
-            attributes = details['data']['attributes']
+    meta_dir = Path(config.meta_dir)/source/'documents'
+    for docket_id in tqdm(archives.list_dockets(meta_dir),desc='Building documents table'):
+
+        # Skip temporary dockets
+        if docket_id.endswith('_FRDOC_0001'):
+            continue
+
+        for _,f,meta_bytes in archives.iter_docket_files(meta_dir,docket_id):
+            meta = loads(meta_bytes)
+            attributes = meta['data']['attributes']
 
             document_id = f.rsplit('.',1)[0]
             frdoc_number = attributes.get('frDocNum',None)
 
-            row = [document_id, docket_id, frdoc_number] \
-                + [attributes.get(camelize(f),None) for f in config.optional_db_document_fields]
+            row = [document_id,source,docket_id,frdoc_number] \
+                + [get_attribute(attributes,f) for f in config.db_document_fields]
 
             db.execute(f"INSERT INTO documents VALUES ({','.join(['?']*len(row))})",row)
+
+    db.commit()
 
     n_documents = db.execute('SELECT COUNT(*) FROM documents').fetchall()[0][0]
     print(f'Database now contains {n_documents} document records')
 
 
-def add_comments(db):
+def add_comments(db,source):
 
     db.execute('''
-        CREATE TABLE comments
+        CREATE TABLE IF NOT EXISTS comments
             (
                 comment_id TEXT NOT NULL PRIMARY KEY,
+                source TEXT NOT NULL,
                 docket_id TEXT NOT NULL,
-                document_id TEXT,
                 count INT NOT NULL,
                 ''' \
-                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.optional_db_comment_fields) \
+                + '\n,'.join(f'{underscore(f)} TEXT' for f in config.db_comment_fields) \
                 + '''
             )
     ''')
 
+    db.execute('''
+            CREATE INDEX IF NOT EXISTS idx_comments_docket_id
+            ON comments (docket_id)
+            ''')
+
+
+    db.execute('''
+    CREATE TABLE IF NOT EXISTS document_comments
+        (
+            document_id TEXT NOT NULL,
+            comment_id TEXT NOT NULL,
+            FOREIGN KEY(document_id) REFERENCES documents,
+            FOREIGN KEY(comment_id) REFERENCES comments
+        )
+    ''')
+
+    db.execute('''
+            CREATE INDEX IF NOT EXISTS idx_document_comments_comment_id
+            ON document_comments (comment_id)
+            ''')
+
+    db.execute('''
+            CREATE INDEX IF NOT EXISTS idx_document_comments_document_id
+            ON document_comments (document_id)
+            ''')
+
+
     # Build comments table
-    dir = Path(config.data_dir)/'regulations_gov'/'comments'/'details'
-    for docket_id in tqdm(archives.list_dockets(dir),desc='Building comments table'):
-        for _,f,bytes in archives.iter_docket_files(dir,docket_id):
-            details = loads(bytes)
-            attributes = details['data']['attributes']
+    meta_dir = Path(config.meta_dir)/source/'comments'
+    existing = set()
+    for docket_id in tqdm(archives.list_dockets(meta_dir),desc='Building comments table'):
+
+        # Skip temporary dockets
+        if docket_id.endswith('_FRDOC_0001'):
+            continue
+
+        for _,f,meta_bytes in archives.iter_docket_files(meta_dir,docket_id):
+            meta = loads(meta_bytes)
+            attributes = meta['data']['attributes']
 
             comment_id = f.rsplit('.',1)[0]
-            document_id = attributes.get('commentOnDocumentId',None)
+
+            if comment_id in existing:
+                print(f'Warning: Duplicate comment_id "{comment_id}"')
+                continue
             count = 1 + (attributes.get('duplicateComments',0) or 0)
 
-            row = [comment_id, docket_id, document_id, count] \
-                + [attributes.get(camelize(f),None) for f in config.optional_db_comment_fields]
+            row = [comment_id,source,docket_id,count] \
+                + [get_attribute(attributes,f) for f in config.db_comment_fields]
 
             db.execute(f"INSERT INTO comments VALUES ({','.join(['?']*len(row))})",row)
+
+
+            if 'commentOnDocumentId' in attributes:
+                document_ids = [attributes['commentOnDocumentId']]
+            elif 'comment_on_document_ids' in attributes:
+                document_ids = attributes['comment_on_document_ids']
+            else:
+                document_ids = []
+
+            if document_ids:
+                rows = [(document_id,comment_id) for document_id in document_ids]
+                db.executemany(f"INSERT INTO document_comments VALUES (?,?)",rows)
+
+            
+            existing.add(comment_id)
+
+
+    db.commit()
 
     n_comments = db.execute('SELECT COUNT(*) FROM comments').fetchall()[0][0]
     print(f'Database now contains {n_comments} comment records')
 
 
-def add_comment_paragraphs(db):
+def add_comment_paragraphs(db,source):
 
     db.execute('''
-        CREATE TABLE paragraphs
+        CREATE TABLE IF NOT EXISTS paragraphs
             (
                 paragraph_id INT PRIMARY KEY,
                 text TEXT
@@ -174,7 +248,7 @@ def add_comment_paragraphs(db):
     ''')
 
     db.execute('''
-        CREATE TABLE comment_paragraphs
+        CREATE TABLE IF NOT EXISTS comment_paragraphs
             (
                 comment_id TEXT NOT NULL,
                 attachment_number INT NOT NULL,
@@ -187,10 +261,21 @@ def add_comment_paragraphs(db):
             )
     ''')
 
+    db.execute('''
+            CREATE INDEX IF NOT EXISTS idx_comment_paragraphs_comment_id
+            ON comment_paragraphs (comment_id)
+            ''')
+
+
     # Build paragraphs table
-    dir = Path(config.data_dir)/'regulations_gov'/'comments'/'paragraphs'
-    for docket_id in tqdm(archives.list_dockets(dir),desc='Building paragraph tables'):
-        paragraphs_archive = dir/f'{docket_id}.zip'
+    paragraph_dir = Path(config.paragraphs_dir)/source/'comments'
+    for docket_id in tqdm(archives.list_dockets(paragraph_dir),desc='Building paragraph tables'):
+
+        # Skip temporary dockets
+        if docket_id.endswith('_FRDOC_0001'):
+            continue
+
+        paragraphs_archive = paragraph_dir/f'{docket_id}.zip'
 
         try:
             index_df,paragraphs_df = get_paragraphs(paragraphs_archive)
@@ -215,42 +300,48 @@ def add_comment_paragraphs(db):
             print(f'BadZipFile: {docket_id}')
             # n_failed = 0
 
+    db.commit()
+
     n_comment_paragraphs = db.execute('SELECT COUNT(*) FROM comment_paragraphs').fetchall()[0][0]
     n_paragraphs = db.execute('SELECT COUNT(*) FROM paragraphs').fetchall()[0][0]
-    print(f'Database now contains {n_comment_paragraphs} comment paragraphs ({n_paragraphs} unique),')
+    print(f'Database now contains {n_comment_paragraphs} comment paragraphs ({n_paragraphs} unique)')
 
 
 def main(args):
 
-    db_file = Path(config.db_dir) / 'regcomments.db'
 
-    os.makedirs(Path(config.db_dir), exist_ok=True)
+    if os.path.isfile(config.db_file):
+        if args.overwrite_all:
+            print('Removing existing database file')
+            os.remove(config.db_file)
+        else:
+            print('Warning: db file already exists')    
+            # return
+        # else:
+        #     # Rename existing db to create a backup
+        #     backup_file = Path(config.db_dir) / f"regcomments_{datetime.today().strftime('%Y-%m-%d')}.db"
+        #     print(f'Backing up existing db file as {backup_file}')
+        #     os.rename(config.db_file,backup_file)
 
-    if os.path.isfile(db_file):
-        # Rename existing db to create a backup
-        backup_file = Path(config.db_dir) / f"regcomments_{datetime.today().strftime('%Y-%m-%d')}.db"
-        print(f'Backing up existing db file as {backup_file}')
-        os.rename(db_file,backup_file)
+    
+    db = sqlite3.connect(config.db_file)
 
-    # Initialize new corpus database
-    db_connection,db = initialize_db(db_file)
+    # if 'regulations_gov' in args.sources:
+    #     add_dockets(db,source='regulations_gov')
 
-    add_dockets(db)
-    db_connection.commit()
-
-    add_documents(db)
-    db_connection.commit()
-
-    add_comments(db)
-    db_connection.commit()
-
-    add_comment_paragraphs(db)
-    db_connection.commit()
+    for source in args.sources:
+        print(f'Adding {source} data to database')
+        add_documents(db,source)
+        add_comments(db,source)
+        add_comment_paragraphs(db,source)
 
 
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
+
+    parser.add_argument('--sources',type=str,nargs='*',default=['regulations_gov','sec'])
+    parser.add_argument('--overwrite_all',action='store_true',dest='overwrite_all')
 
     # parser.add_argument('--test',action='store_true',dest='test')
     # parser.add_argument('--skip_db_backup',action='store_true',dest='skip_db_backup')
