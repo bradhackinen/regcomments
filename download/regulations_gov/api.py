@@ -15,7 +15,6 @@ from tqdm import tqdm
 
 import regcomments.config as config
 
-
 class API_request_handler():
     _document_url = 'https://api.regulations.gov/v4/documents'
     _comment_url = 'https://api.regulations.gov/v4/comments'
@@ -101,6 +100,7 @@ class API_request_handler():
 
             s = Session()
             s.mount('https://', HTTPAdapter(max_retries=Retry(total=5, backoff_factor=0.5)))
+
             try:
                 response = s.get(url, params=params, timeout=self._TIMEOUT)
 

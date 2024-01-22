@@ -28,8 +28,9 @@ def build_index(start_date,
     """
     Step 0: Set up directories and index files
     """
-    if not os.path.isdir(index_dir):
-        os.makedirs(index_dir)
+
+    if not os.path.isdir(Path(index_dir)/'regulations_gov'):
+        os.makedirs(Path(index_dir)/'regulations_gov')
 
     """
     Step 1: Identify dockets
@@ -201,7 +202,7 @@ def build_index(start_date,
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--overwrite_all',action='store_true',dest='overwrite_all')
-    parser.add_argument('--start_date',type=str,default='2000-01-01 00:00:00')
+    parser.add_argument('--start_date',type=str,default='2024-01-05 00:00:00')
     parser.add_argument('--skip_dockets',action='store_true',dest='skip_dockets')
     parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
     parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
