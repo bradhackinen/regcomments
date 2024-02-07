@@ -6,11 +6,9 @@ import pandas as pd
 from tqdm import tqdm
 from msgpack import dumps
 from requests import ConnectionError
-
 from regcomments.download.regulations_gov.api import API_request_handler
 import regcomments.data.docket_archives as archives
 import regcomments.config as config
-
 
 def download_meta(doc_type):
     """
@@ -18,11 +16,19 @@ def download_meta(doc_type):
     """
     if doc_type == 'document':
         meta_dir = Path(config.meta_dir)/'regulations_gov'/'documents'
+        if not os.path.isdir(meta_dir):
+            os.makedirs(meta_dir)
         content_dir = Path(config.content_dir)/'regulations_gov'/'documents'
+        if not os.path.isdir(content_dir):
+            os.makedirs(content_dir)
         id_col = 'document_id'
     elif doc_type == 'comment':
         meta_dir = Path(config.meta_dir)/'regulations_gov'/'comments'
+        if not os.path.isdir(meta_dir):
+            os.makedirs(meta_dir)
         content_dir = Path(config.content_dir)/'regulations_gov'/'comments'
+        if not os.path.isdir(content_dir):
+            os.makedirs(content_dir)
         id_col = 'comment_id'
     else:
         raise ValueError(f'doc_type must be either "document" or "comment"')
@@ -48,7 +54,6 @@ def download_meta(doc_type):
     print(f'Downloading {len(remaining_df)} missing metadata files')
 
     with tqdm(desc='Total progress',total=len(remaining_df)) as pbar:
-
         # Randomize docket order so that incompletely downloaded data represents a random sample
         dockets = list(remaining_df[['docket_id']].drop_duplicates().sample(frac=1)['docket_id'])
         for docket_id in dockets:
