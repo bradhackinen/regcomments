@@ -1,9 +1,31 @@
 # regcomments
 *Code for downloading, cleaning, and standardizing regulatory comment data*
 
-This repository contains code to download comment data from regulations.gov and other agency websites.
+This repository contains code to download comment data from [regulations.gov](https://www.regulations.gov) and the SEC website, extract the text of comments and attachments, and compile the results into a single `sqlite3` database.
 
-file structure (roughly in order of creation):
+## Installation
+
+1. Clone the repository into a folder named `regcomments`, and make sure that the *parent* of that folder is on your `PYTHONPATH`.
+2. Install the required packages: `pandas numpy requests requests-futures tqdm msgpack inflection lxml html5lib python-dateutil pytz unidecode dominate`. Also clone [vminhash](https://github.com/bradhackinen/vminhash) into the same parent folder (it is not on PyPI).
+3. Copy `example_config.py` to `config.py` and edit it to set your data locations and [regulations.gov API key](https://open.gsa.gov/api/regulationsgov/). `config.py` is ignored by git, so your key stays out of the repository.
+4. Text extraction also requires Java, an [Apache Tika](https://tika.apache.org/) server jar, and the Jones (2004) bigram frequency file (used to score the quality of extracted text). Set the paths to both files in `config.py`.
+
+## Usage
+
+Run `update.py` to download and process regulations.gov data. It runs these steps in order, and each can be skipped with the flag shown:
+
+1. `download/regulations_gov/build_index.py` builds an index of dockets, documents, and comments (`--skip_index`)
+2. `download/regulations_gov/download_meta.py` downloads detailed metadata for each document and comment (`--skip_meta`)
+3. `download/download_content.py` downloads attachments and other content files (`--skip_content`)
+4. `text/parse_content.py` extracts raw text from the content files (`--skip_parsing`)
+5. `text/label_comment_paragraphs.py` identifies and labels paragraphs in the raw text (`--skip_paragraphs`)
+6. `build_db.py` compiles the database (`--skip_db`). Use `--overwrite_db` to replace an existing database file.
+
+SEC data is collected separately. Run `download/sec/scrape_document_meta.py` and then `download/sec/scrape_comment_meta.py`, and then run `update.py --skip_index --skip_meta --sources regulations_gov sec`.
+
+## File structure
+
+Data files, roughly in order of creation:
 
 - <index_dir>
   - <source>
@@ -27,19 +49,15 @@ file structure (roughly in order of creation):
   - <source>
     - <doc_type>
       - <docket_id>.zip
-        - <comment_id>.txt
+        - <comment_id>-<attachment_number>.html
 
 - <paragraphs_dir>
   - <source>
     - <doc_type>
       - <docket_id>.zip
-        - <comment_id>.html
+        - <comment_id>-<attachment_number>.html
 
-- <db_dir>
-  - regcomments.db
-
-
-*TODO: Add more detail about which scripts to run here*
+- <db_file>
 
 
 ## Identifying comment authors
@@ -48,13 +66,13 @@ The present functionality is pretty minimal. This data is just pulled from the m
 - regulations.gov: Author data is pulled from the "author" field.
 
 ## Identifying commenting organizations
-Correctly identifying commenting organizations is challenging. The regulations.gov metadata has an "organization" field, but it is not very reliable. Many "organization" strings are not valid (for example "none", or "citizen"), and the correct organization names often appear only in the comment title or attachment text. This library uses a custom trained NLP model to extract organization name substrings from the organization field, comment title, and introductory comment text.
+Correctly identifying commenting organizations is challenging. The regulations.gov metadata has an "organization" field, but it is not very reliable. Many "organization" strings are not valid (for example "none", or "citizen"), and the correct organization names often appear only in the comment title or attachment text. We use a custom trained NLP model to extract organization name substrings from the organization field, comment title, and introductory comment text. The code for that model is not included in this repository.
 
 ## Extracting comment text
 Extracting comment text takes place in two stages:
 
-1) **Raw text extraction:** Most comment text is submitted in PDFs or word documents. The first step is to extract the text of these documents to a simpler `.txt` format (saved in the parsed_dir)
-2) **Text cleaning:** The raw comment document text contains a large amount of superfluous text such has headers, footers, page numbers, addresses, and salutations. The text cleaning stage strips as much of this away as possible to isolate the text of body paragraphs (saved in the paragraphs_dir)
+1) **Raw text extraction:** Most comment text is submitted in PDFs or word documents. The first step is to extract the text of these documents to a simpler `.html` format (saved in the parsed_dir)
+2) **Text cleaning:** The raw comment document text contains a large amount of superfluous text such as headers, footers, page numbers, addresses, and salutations. The text cleaning stage strips as much of this away as possible to isolate the text of body paragraphs (saved in the paragraphs_dir)
 
 
 
@@ -77,4 +95,9 @@ CS4470 comment text extraction team:
 
 # Known issues
 
-- SEC comment scraper does parse counts of form letters (often misses the posted date for these comments as well)
+- SEC comment scraper does not parse counts of form letters (often misses the posted date for these comments as well)
+
+
+# License
+
+Apache License 2.0. See [LICENSE](LICENSE).
