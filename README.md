@@ -66,7 +66,18 @@ The present functionality is pretty minimal. This data is just pulled from the m
 - regulations.gov: Author data is pulled from the "author" field.
 
 ## Identifying commenting organizations
-Correctly identifying commenting organizations is challenging. The regulations.gov metadata has an "organization" field, but it is not very reliable. Many "organization" strings are not valid (for example "none", or "citizen"), and the correct organization names often appear only in the comment title or attachment text. We use a custom trained NLP model to extract organization name substrings from the organization field, comment title, and introductory comment text. The code for that model is not included in this repository.
+Correctly identifying commenting organizations is challenging. The regulations.gov metadata has an "organization" field, but it is not very reliable. Many "organization" strings are not valid (for example "none", or "citizen"), and the correct organization names often appear only in the comment title or attachment text. We use a custom trained NLP model to extract organization name substrings from the organization field, comment title, and introductory comment text.
+
+The code for this is in `commenters/`, and runs after `update.py` has built the database. Each step adds a table to the database:
+
+1. `commenters/org_extraction/extract_org_strings.py` extracts organization names from each comment
+2. `commenters/comment_types/classify_comments.py` classifies comments by type of author (organization, individual, politician, etc.)
+3. `commenters/org_types/classify_orgs.py` classifies the extracted organizations by type
+4. `commenters/org_roles/classify_orgs.py` classifies the role of each extracted organization in the comment (author, recipient, mentioned, etc.)
+
+These steps use fine-tuned RoBERTa models, which are expected in `commenters_dir`. The trained models and training data are not included in this repository. The `collect_*_training_data.py` scripts collect training labels from the OpenAI API, and the `train_*.py` scripts train the models. `commenters/org_extraction/annotation_instructions.md` describes how organization names are labeled.
+
+Additional requirements: `torch transformers openai tenacity`, and [nama](https://github.com/bradhackinen/nama) to test the extraction model. Note that `org_extraction/collect_gpt_training_data.py` was written for `openai<1.0`, while the other collection scripts need `openai>=1.0`.
 
 ## Extracting comment text
 Extracting comment text takes place in two stages:

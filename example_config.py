@@ -86,7 +86,62 @@ org_extractor_training_args = {
                 'batch_size':1, # Small batch size seems to yield a more accurate model
                 'print_match_warnings':False,
                 'lr':5e-6,
+                'n_train':20000,
+                'n_test':1000,
                 }
+
+comment_classifier_args = {
+                'model_name':'roberta-large',
+                'batch_size':128,
+                'num_workers':4,
+                'labels':['organization','member','individual','expert','politician','unknown']
+                }
+
+comment_classifier_training_args = {
+                'max_epochs':1,
+                'batch_size':1,
+                'lr':5e-6,
+                'n_train':30000,
+                'n_test':5000,
+                'oversample':True,
+                }
+
+org_classifier_args = {
+                'model_name':'roberta-large',
+                'batch_size':128,
+                'num_workers':4,
+                'labels':list('BAUPNLGOX'),
+                }
+
+org_classifier_training_args = {
+                'max_epochs':1,
+                'batch_size':1,
+                'lr':5e-6,
+                'n_train':40000,
+                'n_test':1000,
+                'oversample':False,
+                }
+
+
+org_role_classifier_args = {
+                'model_name':'roberta-large',
+                'batch_size':128,
+                'num_workers':4,
+                'labels':['author','affiliated','mentioned','recipient','invalid'],
+                }
+
+org_role_classifier_training_args = {
+                'max_epochs':1,
+                'batch_size':1,
+                'lr':5e-6,
+                'n_train':30000,
+                'n_test':5000,
+                'oversample':True,
+                }
+
+
+# Path to a nama similarity model (only used to test the org extractor)
+nama_model_path = '/path/to/nama-256.bin'
 
 
 # Open AI api key
