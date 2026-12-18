@@ -123,8 +123,8 @@ def label_page_lines(lines):
 
     # Propagate labels to fill remaining missing labels
     while lines_df['label'].isnull().any() and lines_df['label'].notnull().any():
-        lines_df['label'] = lines_df['label'].fillna(method='ffill',limit=1)
-        lines_df['label'] = lines_df['label'].fillna(method='bfill',limit=1)
+        lines_df['label'] = lines_df['label'].ffill(limit=1)
+        lines_df['label'] = lines_df['label'].bfill(limit=1)
 
     # Restore the junk labels
     lines_df.loc[junk,'label'] = 'junk'

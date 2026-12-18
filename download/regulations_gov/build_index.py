@@ -203,7 +203,7 @@ def build_index(start_date,
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--overwrite_all',action='store_true',dest='overwrite_all')
-    parser.add_argument('--start_date',type=str,default='2024-01-05 00:00:00')
+    parser.add_argument('--start_date',type=str,default='2000-01-01 00:00:00')
     parser.add_argument('--skip_dockets',action='store_true',dest='skip_dockets')
     parser.add_argument('--skip_documents',action='store_true',dest='skip_documents')
     parser.add_argument('--skip_comments',action='store_true',dest='skip_comments')
@@ -217,20 +217,3 @@ if __name__ == "__main__":
         args.skip_documents,
         args.skip_comments,
         args.rulemaking_only)
-
-
-
-# api._get_with_key()
-
-# s = Session()
-# s.mount('https://', HTTPAdapter(max_retries=Retry(total=5, backoff_factor=0.5)))
-
-# url='https://api.regulations.gov/v4/comments'
-# params={'filter[lastModifiedDate][ge]': '2022-01-01 00:00:00', 'filter[commentOnId]': '0900006480af4553', 'page[number]': 1, 'page[size]': 250, 'sort': 'lastModifiedDate', 'api_key': 'REMOVED'}
-
-
-# response = s.get(url, params=params, timeout=api._TIMEOUT)
-
-
-# try:
-#     response = s.get(url, params=params, timeout=self._TIMEOUT)
