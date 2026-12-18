@@ -66,7 +66,10 @@ def label_line(line):
 
     alpha = alpha_chars(line)
 
-    if (len(alpha) < 3) | (alpha.lower() == 'page'):
+    if (len(alpha) == 0) | (alpha.lower() == 'page'):
+        # NOTE: Reducing len(alpha) < 3 to len(alpha) == 0 was done in response to over-aggressive junk labeling
+        # One problem with len(alpha) < 3 was that it dropped "CC:" lines, which are important for identifying authors
+        # However, we should keep an eye out for extra junk now that we're allowing more through
         return 'junk'
 
     start_upper = alpha[0] == alpha[0].upper()

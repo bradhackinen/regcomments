@@ -11,7 +11,7 @@ content_dir = '/media/xhdd/regcomments/content'
 parsed_dir = '/media/hd2/Data/regcomments/parsed'
 paragraphs_dir = '/media/hd2/Data/regcomments/paragraphs'
 db_file = '/media/hd2/Data/regcomments/regcomments.db'
-orgs_dir = '/home/brad/Dropbox/Data/regcomments/orgs'
+commenters_dir = '/home/brad/Dropbox/Data/regcomments/orgs'
 
 
 # Regulations.gov api

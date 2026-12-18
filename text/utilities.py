@@ -64,7 +64,10 @@ def get_raw_pages(html):
 
     root = et.HTML(html)
 
-    body = root.xpath('.//body')[0]
+    try:
+        body = root.xpath('.//body')[0]
+    except IndexError:
+        raise Exception('No body tag found in html')
 
     page_elements = body.xpath('.//div[@class="page"]')
 

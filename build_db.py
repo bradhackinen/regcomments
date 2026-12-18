@@ -316,12 +316,6 @@ def main(args):
             os.remove(config.db_file)
         else:
             print('Warning: db file already exists')    
-            # return
-        # else:
-        #     # Rename existing db to create a backup
-        #     backup_file = Path(config.db_dir) / f"regcomments_{datetime.today().strftime('%Y-%m-%d')}.db"
-        #     print(f'Backing up existing db file as {backup_file}')
-        #     os.rename(config.db_file,backup_file)
 
     
     db = sqlite3.connect(config.db_file)

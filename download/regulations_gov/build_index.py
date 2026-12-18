@@ -199,6 +199,7 @@ def build_index(start_date,
         print(f'Updated index contains {len(comments_df)} comments')
 
 
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--overwrite_all',action='store_true',dest='overwrite_all')

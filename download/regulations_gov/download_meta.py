@@ -50,6 +50,9 @@ def download_meta(doc_type):
 
     remaining_df = index_df[~index_df['exists']]
 
+    # Skip temporary dockets
+    remaining_df = remaining_df[~remaining_df['docket_id'].str.contains('_FRDOC_0001')]    
+
     print(f"Found metadata for {index_df['exists'].sum()}/{len(index_df)} ({100*index_df['exists'].sum()/len(index_df):.1f}%) {doc_type}s in the index")
     print(f'Downloading {len(remaining_df)} missing metadata files')
 
