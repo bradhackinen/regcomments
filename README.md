@@ -75,7 +75,7 @@ The code for this is in `commenters/`, and runs after `update.py` has built the 
 3. `commenters/org_types/classify_orgs.py` classifies the extracted organizations by type
 4. `commenters/org_roles/classify_orgs.py` classifies the role of each extracted organization in the comment (author, recipient, mentioned, etc.)
 
-These steps use fine-tuned RoBERTa models, which are expected in `commenters_dir`. The trained models and training data are not included in this repository. The `collect_*_training_data.py` scripts collect training labels from the OpenAI API, and the `train_*.py` scripts train the models. `commenters/org_extraction/annotation_instructions.md` describes how organization names are labeled.
+These steps use fine-tuned RoBERTa models, which are expected in `commenters_dir`. The trained models are not included, but they can be rebuilt with the `train_*.py` scripts from the GPT-4 training labels in `commenters/training_labels/`. To do so, copy the contents of that folder into `commenters_dir`, which is where the training scripts look for them. The `collect_*_training_data.py` scripts show how the labels were collected from the OpenAI API. `bad_orgs.txt`, a list of strings to ignore during extraction, is also in that folder. `commenters/org_extraction/annotation_instructions.md` describes how organization names are labeled.
 
 Additional requirements: `torch transformers openai tenacity`, and [nama](https://github.com/bradhackinen/nama) to test the extraction model. Note that `org_extraction/collect_gpt_training_data.py` was written for `openai<1.0`, while the other collection scripts need `openai>=1.0`.
 
